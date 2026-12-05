@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Macos on Dataprd.Com</title>
+		<link>https://dataprd.com/tags/macos/</link>
+		<description>Recent content in Macos on Dataprd.Com</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 04 Dec 2026 19:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://dataprd.com/tags/macos/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin</title>
+				<link>https://dataprd.com/posts/stream-deck-live-dashboard-plugin/</link>
+				<pubDate>Fri, 04 Dec 2026 19:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/posts/stream-deck-live-dashboard-plugin/</guid>
+				<description>&lt;p&gt;A Stream Deck is a grid of small screens, and out of the box most people use it as a grid of launchers. I wanted something closer to the &lt;a href=&#34;https://dataprd.com/posts/personal-dashboard-glance&#34;&gt;dashboard on my NAS&lt;/a&gt;: a few keys that I can read at a glance, and that open the right thing when I press them.&lt;/p&gt;&#xA;&lt;p&gt;This post walks through the plugin I ended up with. It has eight keys, about 670 lines of JavaScript (much of it SVG markup) plus two small helper scripts, and runs on the Stream Deck app (7.6 here) on macOS. The code snippets are trimmed from the real plugin.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

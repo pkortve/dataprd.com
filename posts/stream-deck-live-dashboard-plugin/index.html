@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin | Dataprd.Com</title>
+  <meta name="description" content="One small Node plugin, no bundler: keys that show Claude usage limits, weather and air quality, markets, unread mail and mic state, and that do two different things on a short and a long press." />
+<link rel="canonical" href="https://dataprd.com/posts/stream-deck-live-dashboard-plugin/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="alternate" type="application/rss+xml" title="Dataprd.Com" href="https://dataprd.com/index.xml" />
+<meta property="og:site_name" content="Dataprd.Com" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin" />
+<meta property="og:description" content="One small Node plugin, no bundler: keys that show Claude usage limits, weather and air quality, markets, unread mail and mic state, and that do two different things on a short and a long press." />
+<meta property="og:url" content="https://dataprd.com/posts/stream-deck-live-dashboard-plugin/" />
+<meta property="og:image" content="https://dataprd.com/images/posts/stream-deck-live-dashboard-plugin.png" />
+<meta property="og:image:width" content="1760" />
+<meta property="og:image:height" content="400" />
+<meta property="article:published_time" content="2026-12-04T19:00:00Z" />
+<meta property="article:modified_time" content="2026-12-04T19:00:00Z" />
+<meta property="article:author" content="Peter Kortvelyesi" />
+<meta property="article:section" content="Electronics" />
+<meta property="article:tag" content="stream deck" />
+<meta property="article:tag" content="elgato" />
+<meta property="article:tag" content="node" />
+<meta property="article:tag" content="dashboard" />
+<meta property="article:tag" content="macos" />
+<meta property="article:tag" content="open-meteo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin" />
+<meta name="twitter:description" content="One small Node plugin, no bundler: keys that show Claude usage limits, weather and air quality, markets, unread mail and mic state, and that do two different things on a short and a long press." />
+<meta name="twitter:image" content="https://dataprd.com/images/posts/stream-deck-live-dashboard-plugin.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://dataprd.com/posts/stream-deck-live-dashboard-plugin/#article","@type":"BlogPosting","articleSection":"Electronics","author":{"@id":"https://dataprd.com/#author"},"dateModified":"2026-12-04T19:00:00Z","datePublished":"2026-12-04T19:00:00Z","description":"One small Node plugin, no bundler: keys that show Claude usage limits, weather and air quality, markets, unread mail and mic state, and that do two different things on a short and a long press.","headline":"Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin","image":"https://dataprd.com/images/posts/stream-deck-live-dashboard-plugin.png","inLanguage":"en-US","isPartOf":{"@id":"https://dataprd.com/#website"},"keywords":"stream deck, elgato, node, dashboard, macos, open-meteo, automation","mainEntityOfPage":"https://dataprd.com/posts/stream-deck-live-dashboard-plugin/","publisher":{"@id":"https://dataprd.com/#author"},"wordCount":3265},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://dataprd.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://dataprd.com/categories/electronics/","name":"Electronics","position":2},{"@type":"ListItem","name":"Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin","position":3}]},{"@id":"https://dataprd.com/#website","@type":"WebSite","description":"Blog on data analytics, data architecture, cloud based data environments","inLanguage":"en-US","name":"Dataprd.Com","publisher":{"@id":"https://dataprd.com/#author"},"url":"https://dataprd.com/"},{"@id":"https://dataprd.com/#author","@type":"Person","image":"https://dataprd.com/images/uploads/2014/02/Peter_Kortvelyesi.jpg","jobTitle":"Data Solution Architect","name":"Peter Kortvelyesi","sameAs":["https://www.linkedin.com/in/kortve"],"url":"https://dataprd.com/about/"}]}</script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="body page">
+
+<div id="wrap" class="container clr">
+
+  <div class="container-left clr">
+
+    <header id="masthead" class="site-header clr" role="banner">
+      <div class="logo">
+        
+        <p class="site-title"><a href="/" rel="home">Dataprd.Com</a></p>
+        
+        <p class="site-description">Blog on data analytics, data architecture, cloud based data environments</p>
+      </div>
+    </header>
+
+    <a href="javascript:void(0)" id="toggle-btn" aria-label="Toggle menu"><i class="fa fa-bars"></i></a>
+
+    <div id="toggle-wrap" class="clr">
+
+      <div id="navbar" class="navbar clr">
+        <nav id="site-navigation" class="navigation main-navigation clr" role="navigation">
+          <ul class="nav-menu dropdown-menu">
+            <li>
+              <a href="/">Home</a>
+            </li>
+            
+            <li>
+              <a href="/categories/cluster-based-data-analytics-tutorials/">Cluster Based Data Analytics Tutorials</a>
+            </li>
+            
+            <li>
+              <a href="/categories/data-security/">Data Security</a>
+            </li>
+            
+            <li>
+              <a href="/categories/data-analytics-tools/">Data Analytics Tools</a>
+            </li>
+            
+            <li>
+              <a href="/categories/electronics/">Electronics</a>
+            </li>
+            
+            <li>
+              <a href="/categories/project--knowledge-management/">Project &amp; Knowledge Management</a>
+            </li>
+            
+            <li>
+              <a href="/categories/data-governance/">Data Governance</a>
+            </li>
+            
+            
+            <li>
+              <a href="/about/">About</a>
+            </li>
+            
+          </ul>
+        </nav>
+      </div>
+
+      <div id="secondary" class="sidebar-container" role="complementary">
+        <div class="sidebar-inner widget-area">
+          
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="main" class="container-right site-main row clr">
+    
+<div id="primary" class="content-area clr">
+  <div id="content" class="site-content boxed" role="main">
+
+    <header class="post-header">
+      <h1 class="post-header-title">Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin</h1>
+      <ul class="meta single-meta clr">
+        <li><i class="fa fa-clock-o"></i>December 4, 2026</li>
+        
+        <li><i class="fa fa-folder-open"></i>
+          <a href="/categories/electronics/">Electronics</a>
+        </li>
+        
+        <li><i class="fa fa-book"></i>16 min read</li>
+      </ul>
+    </header>
+
+    
+    <div class="post-hero">
+      <img src="/images/posts/stream-deck-live-dashboard-plugin.png" alt="" width="1760" height="400">
+    </div>
+    
+
+    
+    <aside class="post-tldr">
+      <p class="post-tldr-title">In short</p>
+      <ul><li>A Stream Deck key can show anything you can draw. The plugin builds an SVG for each key and pushes it with <code>setImage()</code>, so layout is plain markup, not the app&rsquo;s title field.</li><li>The whole plugin is a manifest, one <code>plugin.js</code> and one npm dependency. No bundler, no TypeScript, no decorators.</li><li>Short press and long press are not built in. A 12-line helper gives every key two actions.</li><li>Data comes from a Claude Code hook, Open-Meteo, Yahoo Finance&rsquo;s chart endpoint, EventKit, Spotify, <code>lsappinfo</code> and <code>osascript</code>. None of it needs an API key.</li><li>macOS frameworks are reachable from a plain <code>osascript -l JavaScript</code> script, so calendar events and window moves need no compiler and no extra install.</li></ul>
+    </aside>
+    
+
+    
+    <details class="post-toc" open>
+      <summary>Contents</summary>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-the-keys-do">What the keys do</a></li>
+    <li><a href="#a-plugin-without-a-build-step">A plugin without a build step</a></li>
+    <li><a href="#draw-the-key-yourself">Draw the key yourself</a></li>
+    <li><a href="#two-actions-per-key">Two actions per key</a></li>
+    <li><a href="#where-the-data-comes-from">Where the data comes from</a>
+      <ul>
+        <li><a href="#claude-usage-from-the-status-line-and-a-hook">Claude usage, from the status line and a hook</a></li>
+        <li><a href="#weather-and-air-quality-from-open-meteo">Weather and air quality, from Open-Meteo</a></li>
+        <li><a href="#markets-from-yahoo-finance">Markets, from Yahoo Finance</a></li>
+        <li><a href="#unread-mail-from-the-dock">Unread mail, from the Dock</a></li>
+        <li><a href="#mic-and-sound-from-applescript">Mic and sound, from AppleScript</a></li>
+        <li><a href="#next-appointments-from-eventkit">Next appointments, from EventKit</a></li>
+        <li><a href="#now-playing-from-spotify">Now playing, from Spotify</a></li>
+        <li><a href="#moving-windows-between-displays">Moving windows between displays</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+      </ul>
+    </li>
+    <li><a href="#previewing-without-the-device">Previewing without the device</a></li>
+    <li><a href="#limits-worth-knowing">Limits worth knowing</a></li>
+    <li><a href="#backing-it-up">Backing it up</a></li>
+    <li><a href="#wrapping-up">Wrapping up</a></li>
+  </ul>
+</nav>
+    </details>
+    
+
+    <article class="entry clr longform">
+      <p>A Stream Deck is a grid of small screens, and out of the box most people use it as a grid of launchers. I wanted something closer to the <a href="/posts/personal-dashboard-glance">dashboard on my NAS</a>: a few keys that I can read at a glance, and that open the right thing when I press them.</p>
+<p>This post walks through the plugin I ended up with. It has eight keys, about 670 lines of JavaScript (much of it SVG markup) plus two small helper scripts, and runs on the Stream Deck app (7.6 here) on macOS. The code snippets are trimmed from the real plugin.</p>
+<h2 id="what-the-keys-do">What the keys do<a class="heading-anchor" href="#what-the-keys-do" aria-label="Link to this section">#</a></h2>
+<p>Every key shows something live, or at least a clear icon, and has a second action on a long press.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Key</th>
+					<th>Shows</th>
+					<th>Short press</th>
+					<th>Long press</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Claude</td>
+					<td>5-hour and 7-day usage with bars</td>
+					<td>New Claude panel in VS Code</td>
+					<td>Open VS Code</td>
+			</tr>
+			<tr>
+					<td>Weather</td>
+					<td>Temperature, conditions, AQI, PM2.5</td>
+					<td>YouTube subscriptions</td>
+					<td>Spotify</td>
+			</tr>
+			<tr>
+					<td>Markets</td>
+					<td>S&amp;P 500, EUR/HUF, USD/HUF with daily change</td>
+					<td>Firefox</td>
+					<td>finance.yahoo.com</td>
+			</tr>
+			<tr>
+					<td>Thunderbird</td>
+					<td>Unread badge count</td>
+					<td>Thunderbird</td>
+					<td>New message</td>
+			</tr>
+			<tr>
+					<td>Calendar</td>
+					<td>Next three appointments</td>
+					<td>Calendar</td>
+					<td>To Do app</td>
+			</tr>
+			<tr>
+					<td>Finder</td>
+					<td>Spotify&rsquo;s current track, or &ldquo;not playing&rdquo;</td>
+					<td>New Finder window</td>
+					<td>Screenshot of a selected area</td>
+			</tr>
+			<tr>
+					<td>Mic / Sound</td>
+					<td>Mic and output mute state</td>
+					<td>Toggle mic</td>
+					<td>Toggle sound</td>
+			</tr>
+			<tr>
+					<td>Window</td>
+					<td>Static icon</td>
+					<td>Move the active window one display left</td>
+					<td>One display right</td>
+			</tr>
+	</tbody>
+</table>
+<p>Small app icons sit in the corners of the keys, so the long-press target is visible before I press anything.</p>
+<h2 id="a-plugin-without-a-build-step">A plugin without a build step<a class="heading-anchor" href="#a-plugin-without-a-build-step" aria-label="Link to this section">#</a></h2>
+<p>The official route is the <code>@elgato/cli</code> scaffold, which generates a TypeScript project with Rollup. I skipped it. A Stream Deck plugin is a folder ending in <code>.sdPlugin</code> that contains a <code>manifest.json</code> and a script, and the app runs the script with its own bundled Node.</p>
+<div class="code-block">
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>com.example.dashboard.sdPlugin/
+</span></span><span style="display:flex;"><span>├── manifest.json
+</span></span><span style="display:flex;"><span>├── package.json        # &#34;type&#34;: &#34;module&#34;, one dependency
+</span></span><span style="display:flex;"><span>├── bin/plugin.js
+</span></span><span style="display:flex;"><span>├── imgs/               # action-list icons
+</span></span><span style="display:flex;"><span>└── node_modules/       # @elgato/streamdeck</span></span></code></pre></div>
+</div><p>The manifest declares the plugin and one entry per key. Each action gets a UUID that the code refers to later.</p>
+<div class="code-block"><div class="code-label">JSON</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;SDKVersion&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">2</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;Name&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Dashboard&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;UUID&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;com.example.dashboard&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;Icon&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;imgs/plugin&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;CodePath&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;bin/plugin.js&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;Nodejs&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span> <span style="color:#0550ae">&#34;Version&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;20&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;Debug&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;enabled&#34;</span> <span style="color:#1f2328">},</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;OS&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[{</span> <span style="color:#0550ae">&#34;Platform&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;mac&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;MinimumVersion&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;12&#34;</span> <span style="color:#1f2328">}],</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;Actions&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#0550ae">&#34;UUID&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;com.example.dashboard.weather&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#0550ae">&#34;Name&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Weather&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#0550ae">&#34;Icon&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;imgs/weather&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#0550ae">&#34;Controllers&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;Keypad&#34;</span><span style="color:#1f2328">],</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#0550ae">&#34;States&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[{</span> <span style="color:#0550ae">&#34;Image&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;imgs/weather&#34;</span> <span style="color:#1f2328">}]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">]</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The <code>package.json</code> is only there to pull in the SDK and to mark the file as an ES module:</p>
+<div class="code-block"><div class="code-label">JSON</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;type&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;module&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;dependencies&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span> <span style="color:#0550ae">&#34;@elgato/streamdeck&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;^2.0.0&#34;</span> <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>For development I symlink the folder into the app&rsquo;s plugin directory, so edits happen in a normal code folder and a restart of the app picks them up.</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s ~/Code/streamdeck/com.example.dashboard.sdPlugin <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  ~/Library/Application<span style="color:#0a3069">\ </span>Support/com.elgato.StreamDeck/Plugins/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>osascript -e <span style="color:#0a3069">&#39;quit app &#34;Elgato Stream Deck&#34;&#39;</span><span style="color:#1f2328">;</span> sleep 3<span style="color:#1f2328">;</span> open -a <span style="color:#0a3069">&#34;Elgato Stream Deck&#34;</span></span></span></code></pre></div>
+</div><p>One trap: the SDK&rsquo;s examples register actions with a <code>@action({ UUID: ... })</code> decorator. Decorators need a transpiler, and plain Node 20 will not parse them. Without a build step, set the ID as a field instead:</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#1f2328">streamDeck</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">{</span> <span style="color:#1f2328">SingletonAction</span> <span style="color:#1f2328">}</span> <span style="color:#1f2328">from</span> <span style="color:#0a3069">&#34;@elgato/streamdeck&#34;</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">class</span> <span style="color:#1f2328">WeatherKey</span> <span style="color:#cf222e">extends</span> <span style="color:#1f2328">SingletonAction</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">manifestId</span> <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;com.example.dashboard.weather&#34;</span><span style="color:#1f2328">;</span>   <span style="color:#57606a">// instead of @action(...)
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">async</span> <span style="color:#1f2328">onWillAppear</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span> <span style="color:#57606a">/* first draw, start a timer */</span> <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">streamDeck</span><span style="color:#1f2328">.</span><span style="color:#1f2328">actions</span><span style="color:#1f2328">.</span><span style="color:#1f2328">registerAction</span><span style="color:#1f2328">(</span><span style="color:#cf222e">new</span> <span style="color:#1f2328">WeatherKey</span><span style="color:#1f2328">());</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">streamDeck</span><span style="color:#1f2328">.</span><span style="color:#1f2328">connect</span><span style="color:#1f2328">();</span></span></span></code></pre></div>
+</div><h2 id="draw-the-key-yourself">Draw the key yourself<a class="heading-anchor" href="#draw-the-key-yourself" aria-label="Link to this section">#</a></h2>
+<p>The Stream Deck lets you set a title on a key, but you get little control over font size, alignment or colour. A key image has no such limit, and <code>setImage()</code> accepts an SVG data URL. So every live key in the plugin builds a 144×144 SVG string and sends it.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#1f2328">svgUrl</span><span style="color:#1f2328">(</span><span style="color:#1f2328">svg</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;data:image/svg+xml;charset=utf8,&#34;</span> <span style="color:#0550ae">+</span> <span style="color:#6639ba">encodeURIComponent</span><span style="color:#1f2328">(</span><span style="color:#1f2328">svg</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">svg</span> <span style="color:#0550ae">=</span> <span style="color:#0a3069">`&lt;svg xmlns=&#34;http://www.w3.org/2000/svg&#34; width=&#34;144&#34; height=&#34;144&#34; viewBox=&#34;0 0 144 144&#34;&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">&lt;rect width=&#34;144&#34; height=&#34;144&#34; fill=&#34;#121212&#34;/&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">&lt;text x=&#34;72&#34; y=&#34;62&#34; font-family=&#34;Helvetica, Arial, sans-serif&#34; font-size=&#34;44&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">      font-weight=&#34;700&#34; fill=&#34;#ffffff&#34; text-anchor=&#34;middle&#34;&gt;21°C&lt;/text&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">&lt;/svg&gt;`</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">for</span> <span style="color:#1f2328">(</span><span style="color:#cf222e">const</span> <span style="color:#1f2328">a</span> <span style="color:#cf222e">of</span> <span style="color:#cf222e">this</span><span style="color:#1f2328">.</span><span style="color:#1f2328">actions</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">await</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">setImage</span><span style="color:#1f2328">(</span><span style="color:#1f2328">svgUrl</span><span style="color:#1f2328">(</span><span style="color:#1f2328">svg</span><span style="color:#1f2328">));</span></span></span></code></pre></div>
+</div><p>That gives rounded coloured bars, progress bars, and mixed font sizes on one line, which is most of what makes a key readable at arm&rsquo;s length. Small app icons are PNGs converted from the apps&rsquo; own <code>.icns</code> files with <code>sips</code>, base64-encoded and embedded as <code>&lt;image&gt;</code> elements.</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sips -s format png -z <span style="color:#0550ae">68</span> <span style="color:#0550ae">68</span> /Applications/Firefox.app/Contents/Resources/firefox.icns --out fx68.png
+</span></span><span style="display:flex;"><span>base64 -i fx68.png <span style="color:#1f2328">|</span> tr -d <span style="color:#0a3069">&#39;\n&#39;</span> <span style="color:#1f2328">|</span> pbcopy</span></span></code></pre></div>
+</div><h2 id="two-actions-per-key">Two actions per key<a class="heading-anchor" href="#two-actions-per-key" aria-label="Link to this section">#</a></h2>
+<p>Stream Deck sends <code>keyDown</code> and <code>keyUp</code>, and nothing more. A long press is just a timer: start it on down, fire the long action when it expires, and treat the key-up as a short press only if the timer is still running.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">LONG_PRESS_MS</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">500</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#1f2328">pressHandlers</span><span style="color:#1f2328">(</span><span style="color:#1f2328">onShort</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">onLong</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">let</span> <span style="color:#1f2328">timer</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">down</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#1f2328">timer</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">setTimeout</span><span style="color:#1f2328">(()</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">{</span> <span style="color:#1f2328">timer</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">undefined</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">onLong</span><span style="color:#1f2328">();</span> <span style="color:#1f2328">},</span> <span style="color:#1f2328">LONG_PRESS_MS</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">},</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">up</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">!</span><span style="color:#1f2328">timer</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span><span style="color:#1f2328">;</span>          <span style="color:#57606a">// the long press already fired
+</span></span></span><span style="display:flex;"><span>      <span style="color:#1f2328">clearTimeout</span><span style="color:#1f2328">(</span><span style="color:#1f2328">timer</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#1f2328">timer</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">undefined</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#1f2328">onShort</span><span style="color:#1f2328">();</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">},</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">};</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">open</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">(...</span><span style="color:#1f2328">args</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">execFile</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;/usr/bin/open&#34;</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">args</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">()</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">{});</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">class</span> <span style="color:#1f2328">MediaKey</span> <span style="color:#cf222e">extends</span> <span style="color:#1f2328">SingletonAction</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">manifestId</span> <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;com.example.dashboard.media&#34;</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">press</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">pressHandlers</span><span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">()</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">open</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;https://www.youtube.com/feed/subscriptions&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">()</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">open</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;-a&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;Spotify&#34;</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">onKeyDown</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span> <span style="color:#cf222e">this</span><span style="color:#1f2328">.</span><span style="color:#1f2328">press</span><span style="color:#1f2328">.</span><span style="color:#1f2328">down</span><span style="color:#1f2328">();</span> <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">onKeyUp</span><span style="color:#1f2328">()</span>   <span style="color:#1f2328">{</span> <span style="color:#cf222e">this</span><span style="color:#1f2328">.</span><span style="color:#1f2328">press</span><span style="color:#1f2328">.</span><span style="color:#1f2328">up</span><span style="color:#1f2328">();</span> <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The long action fires as soon as the key has been held long enough, so you do not have to release first. The cost is that a short press only fires on release, a fraction of a second later than a plain launcher button would.</p>
+<p>A double tap works the same way, with the delay on the other side: the short action has to wait for the double-tap window to pass. I did not add one, because a short press that waits 300 ms feels wrong on a launcher.</p>
+<h2 id="where-the-data-comes-from">Where the data comes from<a class="heading-anchor" href="#where-the-data-comes-from" aria-label="Link to this section">#</a></h2>
+<p>None of the sources needs an API key. Several of them are plain macOS: AppleScript, the Dock, and the calendar database.</p>
+<h3 id="claude-usage-from-the-status-line-and-a-hook">Claude usage, from the status line and a hook<a class="heading-anchor" href="#claude-usage-from-the-status-line-and-a-hook" aria-label="Link to this section">#</a></h3>
+<p>Claude Code can run a command on every status line update and passes it a JSON document on stdin. On my subscription account that JSON includes the rate-limit windows, which is exactly what I wanted on a key. The script saves them to a file and prints a short line for the status bar.</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#57606a">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#57606a"># usage-dump.sh</span>
+</span></span><span style="display:flex;"><span><span style="color:#953800">in</span><span style="color:#0550ae">=</span><span style="color:#cf222e">$(</span>cat<span style="color:#cf222e">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#953800">dir</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span><span style="color:#6639ba">cd</span> <span style="color:#0a3069">&#34;</span><span style="color:#cf222e">$(</span>dirname <span style="color:#0a3069">&#34;</span><span style="color:#953800">$0</span><span style="color:#0a3069">&#34;</span><span style="color:#cf222e">)</span><span style="color:#0a3069">&#34;</span> <span style="color:#0550ae">&amp;&amp;</span> <span style="color:#6639ba">pwd</span><span style="color:#cf222e">)</span><span style="color:#0a3069">/data&#34;</span>
+</span></span><span style="display:flex;"><span>mkdir -p <span style="color:#0a3069">&#34;</span><span style="color:#953800">$dir</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">echo</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$in</span><span style="color:#0a3069">&#34;</span> &gt; <span style="color:#0a3069">&#34;</span><span style="color:#953800">$dir</span><span style="color:#0a3069">/last-statusline.json&#34;</span>       <span style="color:#57606a"># raw dump, to check the field names</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">echo</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$in</span><span style="color:#0a3069">&#34;</span> <span style="color:#1f2328">|</span> jq -c <span style="color:#0a3069">&#39;{five_hour: .rate_limits.five_hour,
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">                     seven_day: .rate_limits.seven_day,
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">                     updated: now}&#39;</span> &gt; <span style="color:#0a3069">&#34;</span><span style="color:#953800">$dir</span><span style="color:#0a3069">/usage.json.tmp&#34;</span> <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&amp;&amp;</span> mv <span style="color:#0a3069">&#34;</span><span style="color:#953800">$dir</span><span style="color:#0a3069">/usage.json.tmp&#34;</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$dir</span><span style="color:#0a3069">/usage.json&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#953800">five</span><span style="color:#0550ae">=</span><span style="color:#cf222e">$(</span><span style="color:#6639ba">echo</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$in</span><span style="color:#0a3069">&#34;</span> <span style="color:#1f2328">|</span> jq -r <span style="color:#0a3069">&#39;.rate_limits.five_hour.used_percentage // empty&#39;</span><span style="color:#cf222e">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#953800">week</span><span style="color:#0550ae">=</span><span style="color:#cf222e">$(</span><span style="color:#6639ba">echo</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$in</span><span style="color:#0a3069">&#34;</span> <span style="color:#1f2328">|</span> jq -r <span style="color:#0a3069">&#39;.rate_limits.seven_day.used_percentage // empty&#39;</span><span style="color:#cf222e">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">echo</span> <span style="color:#0a3069">&#34;5h </span><span style="color:#0a3069">${</span><span style="color:#953800">five</span><span style="color:#cf222e">:-</span><span style="color:#1f2328">?</span><span style="color:#0a3069">}</span><span style="color:#0a3069">% · 7d </span><span style="color:#0a3069">${</span><span style="color:#953800">week</span><span style="color:#cf222e">:-</span><span style="color:#1f2328">?</span><span style="color:#0a3069">}</span><span style="color:#0a3069">%&#34;</span></span></span></code></pre></div>
+</div><p>It is registered in <code>~/.claude/settings.json</code>:</p>
+<div class="code-block"><div class="code-label">JSON</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#0a3069">&#34;statusLine&#34;</span><span style="color:#f6f8fa;background-color:#82071e">:</span> <span style="color:#1f2328">{</span> <span style="color:#0550ae">&#34;type&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;command&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;command&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;/path/to/usage-dump.sh&#34;</span> <span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The plugin reads <code>usage.json</code> every five seconds. A window whose reset time has passed counts as 0%. Data older than 30 minutes is greyed out and the key shows its age (&ldquo;2h&rdquo;) in amber, because the file is only written when a session is active.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#1f2328">pct</span><span style="color:#1f2328">(</span><span style="color:#1f2328">w</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">nowSec</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">!</span><span style="color:#1f2328">w</span> <span style="color:#0550ae">||</span> <span style="color:#cf222e">typeof</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">used_percentage</span> <span style="color:#0550ae">!==</span> <span style="color:#0a3069">&#34;number&#34;</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#cf222e">null</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#cf222e">typeof</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">resets_at</span> <span style="color:#0550ae">===</span> <span style="color:#0a3069">&#34;number&#34;</span> <span style="color:#0550ae">&amp;&amp;</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">resets_at</span> <span style="color:#0550ae">&lt;</span> <span style="color:#1f2328">nowSec</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#6639ba">Math</span><span style="color:#1f2328">.</span><span style="color:#1f2328">round</span><span style="color:#1f2328">(</span><span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">used_percentage</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The catch: the status line only runs in an interactive terminal session. A one-shot <code>claude -p</code> run does not call it, and neither does the Claude panel in the VS Code extension, which is where I do most of my work. For an afternoon the key showed numbers from a terminal session hours earlier.</p>
+<p>Two changes fixed that. First, stale numbers now look stale: anything older than 30 minutes turns grey and shows its age. Second, a <strong>hook</strong> refreshes the file from VS Code too. Hooks are run by Claude Code itself, so a <code>Stop</code> hook fires after every reply, whichever interface sent the message:</p>
+<div class="code-block"><div class="code-label">JSON</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#0a3069">&#34;hooks&#34;</span><span style="color:#f6f8fa;background-color:#82071e">:</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#0550ae">&#34;Stop&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[{</span> <span style="color:#0550ae">&#34;hooks&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[{</span> <span style="color:#0550ae">&#34;type&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;command&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;command&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;/path/to/fetch-usage.sh&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;timeout&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0550ae">10</span> <span style="color:#1f2328">}]</span> <span style="color:#1f2328">}]</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The hook returns immediately and does the work in the background, at most once a minute. It reads the login token from the Keychain item Claude Code already uses and asks Anthropic&rsquo;s usage endpoint for the same two windows:</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#0550ae">[</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$1</span><span style="color:#0a3069">&#34;</span> !<span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;--now&#34;</span> <span style="color:#0550ae">]</span><span style="color:#1f2328">;</span> <span style="color:#cf222e">then</span>
+</span></span><span style="display:flex;"><span>  cat &gt;/dev/null                        <span style="color:#57606a"># drain the hook&#39;s JSON on stdin</span>
+</span></span><span style="display:flex;"><span>  nohup <span style="color:#0a3069">&#34;</span><span style="color:#953800">$0</span><span style="color:#0a3069">&#34;</span> --now &gt;/dev/null 2&gt;<span style="color:#1f2328">&amp;</span><span style="color:#0550ae">1</span> <span style="color:#1f2328">&amp;</span>    <span style="color:#57606a"># never slow Claude down</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#6639ba">exit</span> <span style="color:#0550ae">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#953800">creds</span><span style="color:#0550ae">=</span><span style="color:#cf222e">$(</span>security find-generic-password -s <span style="color:#0a3069">&#34;Claude Code-credentials&#34;</span> -w<span style="color:#cf222e">)</span> <span style="color:#0550ae">||</span> <span style="color:#6639ba">exit</span> <span style="color:#0550ae">1</span>
+</span></span><span style="display:flex;"><span>/usr/bin/python3 -I - <span style="color:#0a3069">&#34;</span><span style="color:#953800">$OUT</span><span style="color:#0a3069">&#34;</span> 3<span style="color:#0550ae">&lt;&lt;&lt;</span><span style="color:#0a3069">&#34;</span><span style="color:#953800">$creds</span><span style="color:#0a3069">&#34;</span> <span style="color:#0a3069">&lt;&lt;&#39;PY&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">import json, os, urllib.request
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">tok = json.loads(os.fdopen(3).read())[&#34;claudeAiOauth&#34;][&#34;accessToken&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">req = urllib.request.Request(&#34;https://api.anthropic.com/api/oauth/usage&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">    headers={&#34;Authorization&#34;: &#34;Bearer &#34; + tok, &#34;anthropic-beta&#34;: &#34;oauth-2025-04-20&#34;})
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">data = json.load(urllib.request.urlopen(req, timeout=10))
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069"># data[&#34;five_hour&#34;][&#34;utilization&#34;] is a percentage, [&#34;resets_at&#34;] an ISO timestamp
+</span></span></span><span style="display:flex;"><span><span style="color:#0a3069">PY</span></span></span></code></pre></div>
+</div><p>The token goes to Python on a file descriptor rather than in an argument or environment variable, is sent only to Anthropic, and is never printed. The endpoint is undocumented, which is the price of the approach: if it changes, the key simply goes grey again. Its numbers matched the status line&rsquo;s exactly, reset times included.</p>
+<h3 id="weather-and-air-quality-from-open-meteo">Weather and air quality, from Open-Meteo<a class="heading-anchor" href="#weather-and-air-quality-from-open-meteo" aria-label="Link to this section">#</a></h3>
+<p><a href="https://open-meteo.com/">Open-Meteo</a> serves current weather and air quality from two endpoints, with no key. The plugin asks for both at once and tolerates one of them failing.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">WX</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">{</span> <span style="color:#1f2328">lat</span><span style="color:#0550ae">:</span> <span style="color:#0550ae">46.253</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">lon</span><span style="color:#0550ae">:</span> <span style="color:#0550ae">20.1414</span> <span style="color:#1f2328">};</span>   <span style="color:#57606a">// Szeged
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">async</span> <span style="color:#cf222e">function</span> <span style="color:#1f2328">getJson</span><span style="color:#1f2328">(</span><span style="color:#1f2328">url</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">r</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">await</span> <span style="color:#1f2328">fetch</span><span style="color:#1f2328">(</span><span style="color:#1f2328">url</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">{</span> <span style="color:#1f2328">signal</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">AbortSignal</span><span style="color:#1f2328">.</span><span style="color:#1f2328">timeout</span><span style="color:#1f2328">(</span><span style="color:#0550ae">10000</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">});</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">!</span><span style="color:#1f2328">r</span><span style="color:#1f2328">.</span><span style="color:#1f2328">ok</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">throw</span> <span style="color:#cf222e">new</span> <span style="color:#6639ba">Error</span><span style="color:#1f2328">(</span><span style="color:#6639ba">String</span><span style="color:#1f2328">(</span><span style="color:#1f2328">r</span><span style="color:#1f2328">.</span><span style="color:#1f2328">status</span><span style="color:#1f2328">));</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#1f2328">r</span><span style="color:#1f2328">.</span><span style="color:#1f2328">json</span><span style="color:#1f2328">();</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">async</span> <span style="color:#cf222e">function</span> <span style="color:#1f2328">fetchWeather</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">[</span><span style="color:#1f2328">w</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">await</span> <span style="color:#6639ba">Promise</span><span style="color:#1f2328">.</span><span style="color:#1f2328">allSettled</span><span style="color:#1f2328">([</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">getJson</span><span style="color:#1f2328">(</span><span style="color:#0a3069">`https://api.open-meteo.com/v1/forecast?latitude=</span><span style="color:#0a3069">${</span><span style="color:#1f2328">WX</span><span style="color:#1f2328">.</span><span style="color:#1f2328">lat</span><span style="color:#0a3069">}</span><span style="color:#0a3069">&amp;longitude=</span><span style="color:#0a3069">${</span><span style="color:#1f2328">WX</span><span style="color:#1f2328">.</span><span style="color:#1f2328">lon</span><span style="color:#0a3069">}</span><span style="color:#0a3069">`</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#0550ae">+</span> <span style="color:#0a3069">`&amp;current=temperature_2m,weather_code&amp;timezone=auto`</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">getJson</span><span style="color:#1f2328">(</span><span style="color:#0a3069">`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=</span><span style="color:#0a3069">${</span><span style="color:#1f2328">WX</span><span style="color:#1f2328">.</span><span style="color:#1f2328">lat</span><span style="color:#0a3069">}</span><span style="color:#0a3069">`</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#0550ae">+</span> <span style="color:#0a3069">`&amp;longitude=</span><span style="color:#0a3069">${</span><span style="color:#1f2328">WX</span><span style="color:#1f2328">.</span><span style="color:#1f2328">lon</span><span style="color:#0a3069">}</span><span style="color:#0a3069">&amp;current=european_aqi,pm2_5`</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">]);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">temp</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">status</span> <span style="color:#0550ae">===</span> <span style="color:#0a3069">&#34;fulfilled&#34;</span> <span style="color:#0550ae">?</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">value</span><span style="color:#1f2328">.</span><span style="color:#1f2328">current</span><span style="color:#1f2328">.</span><span style="color:#1f2328">temperature_2m</span> <span style="color:#0550ae">:</span> <span style="color:#cf222e">null</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">code</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">status</span> <span style="color:#0550ae">===</span> <span style="color:#0a3069">&#34;fulfilled&#34;</span> <span style="color:#0550ae">?</span> <span style="color:#1f2328">w</span><span style="color:#1f2328">.</span><span style="color:#1f2328">value</span><span style="color:#1f2328">.</span><span style="color:#1f2328">current</span><span style="color:#1f2328">.</span><span style="color:#1f2328">weather_code</span> <span style="color:#0550ae">:</span> <span style="color:#cf222e">null</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">aqi</span><span style="color:#0550ae">:</span>  <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">status</span> <span style="color:#0550ae">===</span> <span style="color:#0a3069">&#34;fulfilled&#34;</span> <span style="color:#0550ae">?</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">value</span><span style="color:#1f2328">.</span><span style="color:#1f2328">current</span><span style="color:#1f2328">.</span><span style="color:#1f2328">european_aqi</span> <span style="color:#0550ae">:</span> <span style="color:#cf222e">null</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">pm25</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">status</span> <span style="color:#0550ae">===</span> <span style="color:#0a3069">&#34;fulfilled&#34;</span> <span style="color:#0550ae">?</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">value</span><span style="color:#1f2328">.</span><span style="color:#1f2328">current</span><span style="color:#1f2328">.</span><span style="color:#1f2328">pm2_5</span> <span style="color:#0550ae">:</span> <span style="color:#cf222e">null</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">};</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The AQI and PM2.5 each get a coloured bar. The colour comes from the European index bands, so a glance tells me whether to open a window.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#1f2328">pmBand</span><span style="color:#1f2328">(</span><span style="color:#1f2328">v</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>                      <span style="color:#57606a">// PM2.5, µg/m³
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span> <span style="color:#0550ae">===</span> <span style="color:#cf222e">null</span> <span style="color:#0550ae">||</span> <span style="color:#1f2328">v</span> <span style="color:#0550ae">===</span> <span style="color:#cf222e">undefined</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#888888&#34;</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span> <span style="color:#0550ae">&lt;=</span> <span style="color:#0550ae">10</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#50CCAA&#34;</span><span style="color:#1f2328">;</span>          <span style="color:#57606a">// good
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span> <span style="color:#0550ae">&lt;=</span> <span style="color:#0550ae">20</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#8FD14F&#34;</span><span style="color:#1f2328">;</span>          <span style="color:#57606a">// fair
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span> <span style="color:#0550ae">&lt;=</span> <span style="color:#0550ae">25</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#F0E641&#34;</span><span style="color:#1f2328">;</span>          <span style="color:#57606a">// moderate
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span> <span style="color:#0550ae">&lt;=</span> <span style="color:#0550ae">50</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#FF9A3C&#34;</span><span style="color:#1f2328">;</span>          <span style="color:#57606a">// poor
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span> <span style="color:#0550ae">&lt;=</span> <span style="color:#0550ae">75</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#FF5050&#34;</span><span style="color:#1f2328">;</span>          <span style="color:#57606a">// very poor
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#0a3069">&#34;#960032&#34;</span><span style="color:#1f2328">;</span>                       <span style="color:#57606a">// extremely poor
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The weather code is the WMO number, so a small lookup table turns <code>3</code> into &ldquo;Overcast&rdquo;. The temperature sits on the top row between the two corner icons, which leaves the rest of the key for the three lines that matter.</p>
+<h3 id="markets-from-yahoo-finance">Markets, from Yahoo Finance<a class="heading-anchor" href="#markets-from-yahoo-finance" aria-label="Link to this section">#</a></h3>
+<p>The chart endpoint returns daily closes without a key. It is unofficial, so I treat it as best effort and keep the last good value when a request fails.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">async</span> <span style="color:#cf222e">function</span> <span style="color:#1f2328">fetchQuote</span><span style="color:#1f2328">(</span><span style="color:#1f2328">sym</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">r</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">await</span> <span style="color:#1f2328">fetch</span><span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0a3069">`https://query1.finance.yahoo.com/v8/finance/chart/</span><span style="color:#0a3069">${</span><span style="color:#6639ba">encodeURIComponent</span><span style="color:#1f2328">(</span><span style="color:#1f2328">sym</span><span style="color:#1f2328">)</span><span style="color:#0a3069">}</span><span style="color:#0a3069">?interval=1d&amp;range=5d`</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">{</span> <span style="color:#1f2328">headers</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">{</span> <span style="color:#0a3069">&#34;User-Agent&#34;</span><span style="color:#0550ae">:</span> <span style="color:#0a3069">&#34;Mozilla/5.0&#34;</span> <span style="color:#1f2328">},</span> <span style="color:#1f2328">signal</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">AbortSignal</span><span style="color:#1f2328">.</span><span style="color:#1f2328">timeout</span><span style="color:#1f2328">(</span><span style="color:#0550ae">10000</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">});</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">res</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">(</span><span style="color:#cf222e">await</span> <span style="color:#1f2328">r</span><span style="color:#1f2328">.</span><span style="color:#1f2328">json</span><span style="color:#1f2328">()).</span><span style="color:#1f2328">chart</span><span style="color:#1f2328">.</span><span style="color:#1f2328">result</span><span style="color:#1f2328">[</span><span style="color:#0550ae">0</span><span style="color:#1f2328">];</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">closes</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">res</span><span style="color:#1f2328">.</span><span style="color:#1f2328">indicators</span><span style="color:#1f2328">.</span><span style="color:#1f2328">quote</span><span style="color:#1f2328">[</span><span style="color:#0550ae">0</span><span style="color:#1f2328">].</span><span style="color:#1f2328">close</span><span style="color:#1f2328">.</span><span style="color:#1f2328">filter</span><span style="color:#1f2328">((</span><span style="color:#1f2328">x</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#cf222e">typeof</span> <span style="color:#1f2328">x</span> <span style="color:#0550ae">===</span> <span style="color:#0a3069">&#34;number&#34;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">price</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">res</span><span style="color:#1f2328">.</span><span style="color:#1f2328">meta</span><span style="color:#1f2328">.</span><span style="color:#1f2328">regularMarketPrice</span> <span style="color:#0550ae">??</span> <span style="color:#1f2328">closes</span><span style="color:#1f2328">.</span><span style="color:#1f2328">at</span><span style="color:#1f2328">(</span><span style="color:#0550ae">-</span><span style="color:#0550ae">1</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">prev</span>  <span style="color:#0550ae">=</span> <span style="color:#1f2328">closes</span><span style="color:#1f2328">.</span><span style="color:#1f2328">at</span><span style="color:#1f2328">(</span><span style="color:#0550ae">-</span><span style="color:#0550ae">2</span><span style="color:#1f2328">);</span>            <span style="color:#57606a">// previous session&#39;s close
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#1f2328">{</span> <span style="color:#1f2328">price</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">pct</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">((</span><span style="color:#1f2328">price</span> <span style="color:#0550ae">-</span> <span style="color:#1f2328">prev</span><span style="color:#1f2328">)</span> <span style="color:#0550ae">/</span> <span style="color:#1f2328">prev</span><span style="color:#1f2328">)</span> <span style="color:#0550ae">*</span> <span style="color:#0550ae">100</span> <span style="color:#1f2328">};</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The <code>prev</code> line is the one that is easy to get wrong. The response also has a <code>chartPreviousClose</code> field, which looks like the right number, but with <code>range=5d</code> it is the close from <em>before the five-day window</em>, not yesterday&rsquo;s. On the day I noticed, it showed the S&amp;P 500 as flat while the index was down about 1.5%. The second-to-last close in the series is the real previous session. This refreshes every 15 minutes, which is plenty for numbers I only glance at.</p>
+<h3 id="unread-mail-from-the-dock">Unread mail, from the Dock<a class="heading-anchor" href="#unread-mail-from-the-dock" aria-label="Link to this section">#</a></h3>
+<p>Thunderbird exposes no API, but macOS knows the Dock badge. <code>lsappinfo</code> reads it for any running app:</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsappinfo info -only StatusLabel <span style="color:#0a3069">&#34;Thunderbird&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># &#34;StatusLabel&#34;={ &#34;label&#34;=&#34;12&#34; }</span></span></span></code></pre></div>
+</div><div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#1f2328">thunderbirdBadge</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#cf222e">new</span> <span style="color:#6639ba">Promise</span><span style="color:#1f2328">((</span><span style="color:#1f2328">resolve</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">execFile</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;/usr/bin/lsappinfo&#34;</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;info&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;-only&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;StatusLabel&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;Thunderbird&#34;</span><span style="color:#1f2328">],</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">err</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">out</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">err</span> <span style="color:#0550ae">||</span> <span style="color:#0550ae">!</span><span style="color:#1f2328">out</span><span style="color:#1f2328">.</span><span style="color:#1f2328">trim</span><span style="color:#1f2328">())</span> <span style="color:#cf222e">return</span> <span style="color:#1f2328">resolve</span><span style="color:#1f2328">(</span><span style="color:#cf222e">null</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#cf222e">const</span> <span style="color:#1f2328">m</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">out</span><span style="color:#1f2328">.</span><span style="color:#1f2328">match</span><span style="color:#1f2328">(</span><span style="color:#0a3069">/&#34;label&#34;\s*=\s*&#34;([^&#34;]*)&#34;/</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#1f2328">resolve</span><span style="color:#1f2328">(</span><span style="color:#1f2328">m</span> <span style="color:#0550ae">?</span> <span style="color:#1f2328">m</span><span style="color:#1f2328">[</span><span style="color:#0550ae">1</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">:</span> <span style="color:#0a3069">&#34;0&#34;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">});</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">});</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The caveat is that this is the badge, not an exact inbox count. Thunderbird decides what the badge counts, and an app that is not running shows as &ldquo;off&rdquo; on the key.</p>
+<h3 id="mic-and-sound-from-applescript">Mic and sound, from AppleScript<a class="heading-anchor" href="#mic-and-sound-from-applescript" aria-label="Link to this section">#</a></h3>
+<p><code>osascript</code> reads and sets the audio state with no extra permissions:</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>osascript -e <span style="color:#0a3069">&#39;get volume settings&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#57606a"># output volume:50, input volume:40, alert volume:14, output muted:false</span></span></span></code></pre></div>
+</div><p>macOS has no real microphone mute, so &ldquo;mute&rdquo; means setting the input volume to 0 and remembering the previous level. Output has a true mute flag.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#cf222e">let</span> <span style="color:#1f2328">savedInputVolume</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">75</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">async</span> <span style="color:#cf222e">function</span> <span style="color:#1f2328">toggleMic</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">s</span> <span style="color:#0550ae">=</span> <span style="color:#cf222e">await</span> <span style="color:#1f2328">audioState</span><span style="color:#1f2328">();</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">s</span><span style="color:#1f2328">.</span><span style="color:#1f2328">micVol</span> <span style="color:#0550ae">===</span> <span style="color:#cf222e">null</span><span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span><span style="color:#1f2328">;</span>                    <span style="color:#57606a">// device has no input volume
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">s</span><span style="color:#1f2328">.</span><span style="color:#1f2328">micVol</span> <span style="color:#0550ae">&gt;</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">savedInputVolume</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">s</span><span style="color:#1f2328">.</span><span style="color:#1f2328">micVol</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">await</span> <span style="color:#1f2328">osa</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;set volume input volume 0&#34;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span> <span style="color:#cf222e">else</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">await</span> <span style="color:#1f2328">osa</span><span style="color:#1f2328">(</span><span style="color:#0a3069">`set volume input volume </span><span style="color:#0a3069">${</span><span style="color:#1f2328">savedInputVolume</span> <span style="color:#0550ae">||</span> <span style="color:#0550ae">75</span><span style="color:#0a3069">}</span><span style="color:#0a3069">`</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">async</span> <span style="color:#cf222e">function</span> <span style="color:#1f2328">toggleSound</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">await</span> <span style="color:#1f2328">osa</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;set volume output muted (not (output muted of (get volume settings)))&#34;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The key polls every two seconds, so a change made from the menu bar shows up too. Some USB microphones do not report an input volume at all, and the key then shows &ldquo;n/a&rdquo;. Apps with their own mute button, such as call apps, can ignore the system setting.</p>
+<h3 id="next-appointments-from-eventkit">Next appointments, from EventKit<a class="heading-anchor" href="#next-appointments-from-eventkit" aria-label="Link to this section">#</a></h3>
+<p>I first reached for <code>icalBuddy</code>, then for a few lines of Swift. Neither worked out on this machine, and it turned out neither was needed: JavaScript for Automation can call Objective-C frameworks directly, so <code>osascript -l JavaScript</code> gets EventKit with no compiler and no install. Unlike scripting the Calendar app, EventKit expands recurring events and does not launch anything.</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#1f2328">ObjC</span><span style="color:#1f2328">.</span><span style="color:#cf222e">import</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;EventKit&#34;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#1f2328">run</span><span style="color:#1f2328">(</span><span style="color:#1f2328">argv</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">store</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">$</span><span style="color:#1f2328">.</span><span style="color:#1f2328">EKEventStore</span><span style="color:#1f2328">.</span><span style="color:#1f2328">alloc</span><span style="color:#1f2328">.</span><span style="color:#1f2328">init</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#57606a">// first run: request access (the prompt is attributed to the Stream Deck app)
+</span></span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">now</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">$</span><span style="color:#1f2328">.</span><span style="color:#1f2328">NSDate</span><span style="color:#1f2328">.</span><span style="color:#1f2328">date</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">end</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">$</span><span style="color:#1f2328">.</span><span style="color:#1f2328">NSDate</span><span style="color:#1f2328">.</span><span style="color:#1f2328">dateWithTimeIntervalSinceNow</span><span style="color:#1f2328">(</span><span style="color:#0550ae">14</span> <span style="color:#0550ae">*</span> <span style="color:#0550ae">86400</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">calendars</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">store</span><span style="color:#1f2328">.</span><span style="color:#1f2328">calendarsForEntityType</span><span style="color:#1f2328">(</span><span style="color:#1f2328">$</span><span style="color:#1f2328">.</span><span style="color:#1f2328">EKEntityTypeEvent</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">found</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">store</span><span style="color:#1f2328">.</span><span style="color:#1f2328">eventsMatchingPredicate</span><span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">store</span><span style="color:#1f2328">.</span><span style="color:#1f2328">predicateForEventsWithStartDateEndDateCalendars</span><span style="color:#1f2328">(</span><span style="color:#1f2328">now</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">end</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">calendars</span><span style="color:#1f2328">));</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">events</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">[];</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">for</span> <span style="color:#1f2328">(</span><span style="color:#cf222e">let</span> <span style="color:#1f2328">i</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">i</span> <span style="color:#0550ae">&lt;</span> <span style="color:#1f2328">found</span><span style="color:#1f2328">.</span><span style="color:#1f2328">count</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">i</span><span style="color:#0550ae">++</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">const</span> <span style="color:#1f2328">e</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">found</span><span style="color:#1f2328">.</span><span style="color:#1f2328">objectAtIndex</span><span style="color:#1f2328">(</span><span style="color:#1f2328">i</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">events</span><span style="color:#1f2328">.</span><span style="color:#1f2328">push</span><span style="color:#1f2328">({</span> <span style="color:#1f2328">title</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">ObjC</span><span style="color:#1f2328">.</span><span style="color:#1f2328">unwrap</span><span style="color:#1f2328">(</span><span style="color:#1f2328">e</span><span style="color:#1f2328">.</span><span style="color:#1f2328">title</span><span style="color:#1f2328">),</span> <span style="color:#1f2328">start</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">e</span><span style="color:#1f2328">.</span><span style="color:#1f2328">startDate</span><span style="color:#1f2328">.</span><span style="color:#1f2328">timeIntervalSince1970</span> <span style="color:#1f2328">});</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">events</span><span style="color:#1f2328">.</span><span style="color:#1f2328">sort</span><span style="color:#1f2328">((</span><span style="color:#1f2328">a</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">b</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">start</span> <span style="color:#0550ae">-</span> <span style="color:#1f2328">b</span><span style="color:#1f2328">.</span><span style="color:#1f2328">start</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">return</span> <span style="color:#1f2328">JSON</span><span style="color:#1f2328">.</span><span style="color:#1f2328">stringify</span><span style="color:#1f2328">(</span><span style="color:#1f2328">events</span><span style="color:#1f2328">.</span><span style="color:#1f2328">slice</span><span style="color:#1f2328">(</span><span style="color:#0550ae">0</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">3</span><span style="color:#1f2328">));</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The bug I hit here is worth knowing about. EventKit takes <code>nil</code> for &ldquo;all calendars&rdquo;, so my first version passed JavaScript <code>null</code>. The bridge turns that into an <code>NSNull</code> object, not <code>nil</code>, and the search failed with <code>-[NSNull count]: unrecognized selector</code>. Passing the calendar list explicitly fixed it.</p>
+<p>The plugin runs the script every five minutes and draws the three titles in large white type. I tried showing the time above each title, but at arm&rsquo;s length the small text was unreadable, and the order already tells me what comes next.</p>
+<p>Because the plugin process belongs to the Stream Deck app, macOS asks <em>Stream Deck</em> for calendar access, which works because the app declares a calendar usage string in its <code>Info.plist</code>.</p>
+<h3 id="now-playing-from-spotify">Now playing, from Spotify<a class="heading-anchor" href="#now-playing-from-spotify" aria-label="Link to this section">#</a></h3>
+<p>The Finder key doubles as a now-playing display. AppleScript reads Spotify&rsquo;s current track, and the <code>is running</code> guard matters: without it, simply asking <code>tell application &quot;Spotify&quot;</code> would launch the app.</p>
+<div class="code-block">
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-applescript" data-lang="applescript"><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#6639ba">application</span> <span style="color:#0a3069">&#34;Spotify&#34;</span> <span style="color:#0550ae">is</span> <span style="color:#953800">running</span> <span style="color:#cf222e">then</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">tell</span> <span style="color:#6639ba">application</span> <span style="color:#0a3069">&#34;Spotify&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">if</span> <span style="color:#953800">player</span> <span style="color:#1f2328">state</span> <span style="color:#0550ae">is</span> <span style="color:#1f2328">playing</span> <span style="color:#cf222e">then</span> <span style="color:#0550ae">return</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">name</span> <span style="color:#cf222e">of</span> <span style="color:#953800">current</span> <span style="color:#953800">track</span><span style="color:#1f2328">)</span> <span style="color:#0550ae">&amp;</span> <span style="color:#0a3069">&#34;|&#34;</span> <span style="color:#0550ae">&amp;</span> <span style="color:#1f2328">(</span><span style="color:#953800">artist</span> <span style="color:#cf222e">of</span> <span style="color:#953800">current</span> <span style="color:#953800">track</span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">end</span> <span style="color:#cf222e">tell</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">end</span> <span style="color:#cf222e">if</span>
+</span></span><span style="display:flex;"><span><span style="color:#0550ae">return</span> <span style="color:#0a3069">&#34;&#34;</span></span></span></code></pre></div>
+</div><p>The key polls every three seconds and only redraws when the answer changes. Titles like &ldquo;Song - Remastered 2011&rdquo; are cut at the first &quot; - &ldquo;, because the suffix wastes half the key.</p>
+<h3 id="moving-windows-between-displays">Moving windows between displays<a class="heading-anchor" href="#moving-windows-between-displays" aria-label="Link to this section">#</a></h3>
+<p>I have three displays: a portrait monitor on the left, the main one in the middle and the laptop on the right. The window key moves the front window one display left on a short press and one right on a long press, again from a JXA script.</p>
+<p>The fiddly part is coordinates. <code>NSScreen</code> measures from the bottom-left of the main display, while System Events positions windows from the top-left, so every display frame has to be flipped:</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#1f2328">ObjC</span><span style="color:#1f2328">.</span><span style="color:#cf222e">import</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;AppKit&#34;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">list</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">$</span><span style="color:#1f2328">.</span><span style="color:#1f2328">NSScreen</span><span style="color:#1f2328">.</span><span style="color:#1f2328">screens</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">mainH</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">list</span><span style="color:#1f2328">.</span><span style="color:#1f2328">objectAtIndex</span><span style="color:#1f2328">(</span><span style="color:#0550ae">0</span><span style="color:#1f2328">).</span><span style="color:#1f2328">frame</span><span style="color:#1f2328">.</span><span style="color:#1f2328">size</span><span style="color:#1f2328">.</span><span style="color:#1f2328">height</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#1f2328">screens</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">[];</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">for</span> <span style="color:#1f2328">(</span><span style="color:#cf222e">let</span> <span style="color:#1f2328">i</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">i</span> <span style="color:#0550ae">&lt;</span> <span style="color:#1f2328">list</span><span style="color:#1f2328">.</span><span style="color:#1f2328">count</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">i</span><span style="color:#0550ae">++</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">const</span> <span style="color:#1f2328">v</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">list</span><span style="color:#1f2328">.</span><span style="color:#1f2328">objectAtIndex</span><span style="color:#1f2328">(</span><span style="color:#1f2328">i</span><span style="color:#1f2328">).</span><span style="color:#1f2328">visibleFrame</span><span style="color:#1f2328">;</span>     <span style="color:#57606a">// without menu bar and Dock
+</span></span></span><span style="display:flex;"><span>  <span style="color:#1f2328">screens</span><span style="color:#1f2328">.</span><span style="color:#1f2328">push</span><span style="color:#1f2328">({</span> <span style="color:#1f2328">x</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">v</span><span style="color:#1f2328">.</span><span style="color:#1f2328">origin</span><span style="color:#1f2328">.</span><span style="color:#1f2328">x</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">y</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">mainH</span> <span style="color:#0550ae">-</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">v</span><span style="color:#1f2328">.</span><span style="color:#1f2328">origin</span><span style="color:#1f2328">.</span><span style="color:#1f2328">y</span> <span style="color:#0550ae">+</span> <span style="color:#1f2328">v</span><span style="color:#1f2328">.</span><span style="color:#1f2328">size</span><span style="color:#1f2328">.</span><span style="color:#1f2328">height</span><span style="color:#1f2328">),</span>
+</span></span><span style="display:flex;"><span>                 <span style="color:#1f2328">w</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">v</span><span style="color:#1f2328">.</span><span style="color:#1f2328">size</span><span style="color:#1f2328">.</span><span style="color:#1f2328">width</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">h</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">v</span><span style="color:#1f2328">.</span><span style="color:#1f2328">size</span><span style="color:#1f2328">.</span><span style="color:#1f2328">height</span> <span style="color:#1f2328">});</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">screens</span><span style="color:#1f2328">.</span><span style="color:#1f2328">sort</span><span style="color:#1f2328">((</span><span style="color:#1f2328">a</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">b</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">a</span><span style="color:#1f2328">.</span><span style="color:#1f2328">x</span> <span style="color:#0550ae">-</span> <span style="color:#1f2328">b</span><span style="color:#1f2328">.</span><span style="color:#1f2328">x</span><span style="color:#1f2328">);</span>                   <span style="color:#57606a">// left to right
+</span></span></span></code></pre></div>
+</div><p>The window&rsquo;s position and size are then scaled proportionally into the target display, so a half-width window stays half-width even on the portrait screen. It sets the position, then the size, then the position again, because some apps nudge the window while resizing. This one needs Accessibility permission for the Stream Deck app.</p>
+<h3 id="screenshots">Screenshots<a class="heading-anchor" href="#screenshots" aria-label="Link to this section">#</a></h3>
+<p>The long press on the Finder key runs the built-in tool in interactive mode, which turns the cursor into a selection crosshair:</p>
+<div class="code-block"><div class="code-label">JavaScript</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#1f2328">execFile</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;/usr/sbin/screencapture&#34;</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;-i&#34;</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">path</span><span style="color:#1f2328">.</span><span style="color:#1f2328">join</span><span style="color:#1f2328">(</span><span style="color:#1f2328">process</span><span style="color:#1f2328">.</span><span style="color:#1f2328">env</span><span style="color:#1f2328">.</span><span style="color:#1f2328">HOME</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;Desktop&#34;</span><span style="color:#1f2328">,</span> <span style="color:#1f2328">name</span><span style="color:#1f2328">)],</span> <span style="color:#1f2328">()</span> <span style="color:#1f2328">=&gt;</span> <span style="color:#1f2328">{});</span></span></span></code></pre></div>
+</div><p>Use <code>[&quot;-i&quot;, &quot;-c&quot;]</code> instead to copy to the clipboard. macOS needs Screen Recording permission for the Stream Deck app, and until it is granted the key may do nothing at all.</p>
+<h2 id="previewing-without-the-device">Previewing without the device<a class="heading-anchor" href="#previewing-without-the-device" aria-label="Link to this section">#</a></h2>
+<p>Restarting the Stream Deck app for every layout tweak gets old. Because each key is an SVG string, I can render it on the Mac instead. Extract the drawing function into a test script, write the SVG out and let Quick Look rasterise it:</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>node render-key.mjs out.svg <span style="color:#0550ae">&amp;&amp;</span> qlmanage -t -s <span style="color:#0550ae">576</span> -o . out.svg</span></span></code></pre></div>
+</div><p>Two things I learned the hard way. Quick Look draws the artwork in the top-left corner of a larger white canvas, so a 144-pixel SVG looks tiny and misaligned unless you crop it. And a test script copied out of the plugin goes stale: more than once I tuned a layout against a preview built from the old code and wondered why nothing had changed. Generate the test script from the current file every time.</p>
+<p>Layout problems show up early this way. On the markets key, a larger percentage ran into its label at a font size that looked fine in my head, and I only caught it because the preview showed the two touching.</p>
+<h2 id="limits-worth-knowing">Limits worth knowing<a class="heading-anchor" href="#limits-worth-knowing" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Unofficial sources.</strong> The Yahoo chart endpoint, the Claude usage endpoint and the status line&rsquo;s <code>rate_limits</code> field are not documented contracts. If one changes, that key shows <code>--</code> or &ldquo;no data&rdquo;, or goes grey, until I fix it.</li>
+<li><strong>Stale numbers.</strong> The Claude key greys out data older than 30 minutes. The markets key does not yet, and shows the last good values even if the network has been down for hours.</li>
+<li><strong>Permissions add up.</strong> Calendars, control of Spotify and System Events, Accessibility, Screen Recording and Desktop folder access, each granted once to the Stream Deck app.</li>
+<li><strong>Filesystem permissions.</strong> The Stream Deck app reads the usage file from my Desktop, so macOS asks once for access.</li>
+<li><strong>Screen sizes.</strong> Everything is drawn for the 72-pixel keys at 2× (144 px). A different model scales it, but the font sizes are tuned for this one.</li>
+</ul>
+<h2 id="backing-it-up">Backing it up<a class="heading-anchor" href="#backing-it-up" aria-label="Link to this section">#</a></h2>
+<p>The key layout lives in the app&rsquo;s <code>ProfilesV3</code> folder, and the plugin is a normal code folder. A backup is a copy of both, plus the helper scripts and the status line and hook scripts. I leave out <code>node_modules</code>, which <code>npm install</code> rebuilds.</p>
+<div class="code-block"><div class="code-label">Shell</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#953800">S</span><span style="color:#0550ae">=</span>~/Library/Application<span style="color:#0a3069">\ </span>Support/com.elgato.StreamDeck
+</span></span><span style="display:flex;"><span><span style="color:#953800">B</span><span style="color:#0550ae">=</span>~/Code/streamdeck/backup/<span style="color:#cf222e">$(</span>date +%F-%H%M<span style="color:#cf222e">)</span>
+</span></span><span style="display:flex;"><span>mkdir -p <span style="color:#0a3069">&#34;</span><span style="color:#953800">$B</span><span style="color:#0a3069">&#34;</span>
+</span></span><span style="display:flex;"><span>cp -R <span style="color:#0a3069">&#34;</span><span style="color:#953800">$S</span><span style="color:#0a3069">/ProfilesV3&#34;</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$S</span><span style="color:#0a3069">/BackupV3&#34;</span> <span style="color:#0a3069">&#34;</span><span style="color:#953800">$B</span><span style="color:#0a3069">/&#34;</span>
+</span></span><span style="display:flex;"><span>rsync -a --exclude node_modules --exclude logs <span style="color:#0a3069">\
+</span></span></span><span style="display:flex;"><span>  ~/Code/streamdeck/com.example.dashboard.sdPlugin/ <span style="color:#0a3069">&#34;</span><span style="color:#953800">$B</span><span style="color:#0a3069">/plugin-source/&#34;</span>
+</span></span><span style="display:flex;"><span>cp -R ~/Code/streamdeck/helpers ~/Code/streamdeck/*.sh <span style="color:#0a3069">&#34;</span><span style="color:#953800">$B</span><span style="color:#0a3069">/&#34;</span></span></span></code></pre></div>
+</div><p>The app also writes its own <code>.streamDeckProfilesBackup</code> files into <code>BackupV3</code>, and double-clicking one restores the layout.</p>
+<h2 id="wrapping-up">Wrapping up<a class="heading-anchor" href="#wrapping-up" aria-label="Link to this section">#</a></h2>
+<p>The pattern is small enough to repeat for any other source. Fetch something on a timer, build an SVG, call <code>setImage()</code>. Anything with a local command or an HTTP endpoint fits the same shape, whether that is a build status light or a server health check.</p>
+<p>The other thing I would repeat is the two-action key. Once short press and long press are free, each key is both a display and a launcher, and eight keys cover most of what I used to open a browser tab for.</p>
+
+    </article>
+
+    
+    <aside class="post-related">
+      <p class="post-related-title">Related reading</p>
+      <div class="post-related-grid">
+      
+        <a class="post-related-card" href="/posts/personal-dashboard-glance/">
+          <img src="/images/posts/personal-dashboard-glance-card.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>Building a Self-Hosted Personal Dashboard with Glance</strong>
+            <span>One YAML file, a handful of PHP proxies and a NAS: weather, air quality, calendars, news and uptime …</span>
+          </span>
+        </a>
+      
+        <a class="post-related-card" href="/posts/eink-weather-dashboard/">
+          <img src="/images/posts/eink-weather-dashboard-card.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>A 7.5-inch E-ink Weather &amp; Calendar Dashboard Powered by ESP32</strong>
+            <span>A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON …</span>
+          </span>
+        </a>
+      
+      </div>
+    </aside>
+    
+
+    
+    <div class="post-tags clr">
+      <a href="/tags/stream-deck/">Stream Deck</a><a href="/tags/elgato/">Elgato</a><a href="/tags/node/">Node</a><a href="/tags/dashboard/">Dashboard</a><a href="/tags/macos/">Macos</a><a href="/tags/open-meteo/">Open-Meteo</a><a href="/tags/automation/">Automation</a>
+    </div>
+    
+
+    <nav class="single-nav clr">
+      
+      
+      <div class="single-nav-right col span_12">
+        <a href="/posts/llm-price-list-extraction/">Turning Natural Language Pricing into Structured Data for Automated Pricing &rarr;</a>
+      </div>
+      
+    </nav>
+
+  </div>
+</div>
+
+  </div>
+
+</div>
+
+<div id="copyright">
+  <p>&copy; 2026 Dataprd.Com</p>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('toggle-btn');
+  var wrap = document.getElementById('toggle-wrap');
+  if(btn && wrap) {
+    btn.addEventListener('click', function(){
+      wrap.style.display = wrap.style.display === 'block' ? 'none' : 'block';
+    });
+  }
+  
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('.longform .code-block').forEach(function(block){
+    var code = block.querySelector('pre code') || block.querySelector('pre');
+    if (!code) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'code-copy';
+    b.textContent = 'Copy';
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(code.innerText).then(function(){
+        b.textContent = 'Copied';
+        setTimeout(function(){ b.textContent = 'Copy'; }, 1500);
+      });
+    });
+    block.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
