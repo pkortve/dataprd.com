@@ -31,14 +31,14 @@
 <meta name="twitter:title" content="How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell" />
 <meta name="twitter:description" content="Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering." />
 <meta name="twitter:image" content="https://dataprd.com/images/posts/how-to-power-an-esp32.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://dataprd.com/posts/how-to-power-an-esp32/#article","@type":"BlogPosting","articleSection":"Electronics","author":{"@id":"https://dataprd.com/#author"},"dateModified":"2026-12-29T16:00:00Z","datePublished":"2026-12-29T16:00:00Z","description":"Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering.","headline":"How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell","image":"https://dataprd.com/images/posts/how-to-power-an-esp32.png","inLanguage":"en-US","isPartOf":{"@id":"https://dataprd.com/#website"},"keywords":"esp32, batteries, 18650, power bank, deep sleep, iot","mainEntityOfPage":"https://dataprd.com/posts/how-to-power-an-esp32/","publisher":{"@id":"https://dataprd.com/#author"},"wordCount":1520},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://dataprd.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://dataprd.com/categories/electronics/","name":"Electronics","position":2},{"@type":"ListItem","name":"How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell","position":3}]},{"@id":"https://dataprd.com/#website","@type":"WebSite","description":"Blog on data analytics, data architecture, cloud based data environments","inLanguage":"en-US","name":"Dataprd.Com","publisher":{"@id":"https://dataprd.com/#author"},"url":"https://dataprd.com/"},{"@id":"https://dataprd.com/#author","@type":"Person","image":"https://dataprd.com/images/uploads/2014/02/Peter_Kortvelyesi.jpg","jobTitle":"Data Solution Architect","name":"Peter Kortvelyesi","sameAs":["https://www.linkedin.com/in/kortve"],"url":"https://dataprd.com/about/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://dataprd.com/posts/how-to-power-an-esp32/#article","@type":"BlogPosting","articleSection":"Electronics","author":{"@id":"https://dataprd.com/#author"},"dateModified":"2026-12-29T16:00:00Z","datePublished":"2026-12-29T16:00:00Z","description":"Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering.","headline":"How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell","image":"https://dataprd.com/images/posts/how-to-power-an-esp32.png","inLanguage":"en-US","isPartOf":{"@id":"https://dataprd.com/#website"},"keywords":"esp32, batteries, 18650, power bank, deep sleep, iot","mainEntityOfPage":"https://dataprd.com/posts/how-to-power-an-esp32/","publisher":{"@id":"https://dataprd.com/#author"},"wordCount":1708},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://dataprd.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://dataprd.com/categories/electronics/","name":"Electronics","position":2},{"@type":"ListItem","name":"How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell","position":3}]},{"@id":"https://dataprd.com/#website","@type":"WebSite","description":"Blog on data analytics, data architecture, cloud based data environments","inLanguage":"en-US","name":"Dataprd.Com","publisher":{"@id":"https://dataprd.com/#author"},"url":"https://dataprd.com/"},{"@id":"https://dataprd.com/#author","@type":"Person","image":"https://dataprd.com/images/uploads/2014/02/Peter_Kortvelyesi.jpg","jobTitle":"Data Solution Architect","name":"Peter Kortvelyesi","sameAs":["https://www.linkedin.com/in/kortve"],"url":"https://dataprd.com/about/"}]}</script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/font-awesome.min.css">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=d62a0fed">
 </head>
 <body class="body page">
 
@@ -71,11 +71,11 @@
             </li>
             
             <li>
-              <a href="/categories/data-security/">Data Security</a>
+              <a href="/categories/data-analytics-tools/">Data Analytics Tools</a>
             </li>
             
             <li>
-              <a href="/categories/data-analytics-tools/">Data Analytics Tools</a>
+              <a href="/categories/data-security/">Data Security</a>
             </li>
             
             <li>
@@ -88,6 +88,10 @@
             
             <li>
               <a href="/categories/data-governance/">Data Governance</a>
+            </li>
+            
+            <li>
+              <a href="/categories/market-outlook/">Market Outlook</a>
             </li>
             
             
@@ -124,7 +128,7 @@
           <a href="/categories/electronics/">Electronics</a>
         </li>
         
-        <li><i class="fa fa-book"></i>8 min read</li>
+        <li><i class="fa fa-book"></i>9 min read</li>
       </ul>
     </header>
 
@@ -137,7 +141,7 @@
     
     <aside class="post-tldr">
       <p class="post-tldr-title">In short</p>
-      <ul><li>A normal power bank switches off, because a sleeping ESP32 draws too little current to look like a device.</li><li>A keep-alive module fixes that by wasting power. In my estimate a 10,000 mAh bank then lasts 3 weeks with a pulsing module, and 2.5 days with a constant 100 mA load.</li><li>A single 3.7 V lithium cell on the 5V pin lasts longer than either, if the board accepts battery voltage there. Many cheap boards don&rsquo;t.</li><li>You don&rsquo;t have to solder: a cell holder with a plug, or with leads crimped to female jumper connectors, pushes straight onto the board.</li></ul>
+      <ul><li>A normal power bank switches off, because a sleeping ESP32 draws too little current to look like a device.</li><li>A keep-alive module with a constant load wastes too much power: in my estimate it empties a 10,000 mAh bank in 2.5 days. The pulsing kind lasts about 3 weeks, but it is hard to find and expensive for what it is.</li><li>So a regular power bank is not an option for timed projects, the ones that sleep and wake up on a schedule.</li><li>A single 3.7 V lithium cell on the 5V pin lasts longer than either, if the board accepts battery voltage there. Many cheap boards don&rsquo;t.</li><li>You don&rsquo;t have to solder: a cell holder with a plug, or with leads crimped to female jumper connectors, pushes straight onto the board.</li></ul>
     </aside>
     
 
@@ -179,6 +183,7 @@
 <p>So the quieter your project is, the more likely the power bank is to switch it off.</p>
 <h2 id="the-four-options">The four options<a class="heading-anchor" href="#the-four-options" aria-label="Link to this section">#</a></h2>
 <p><span class="entry-figure"><img src="/images/posts/how-to-power-an-esp32-options.png" alt="Four wiring diagrams: a power bank with a USB cable, a power bank with a keep-alive module in the second port, an always-on battery, and a 3.7 volt cell in a holder connected to the 5V and GND pins" width="1600" height="736" loading="lazy" decoding="async"><span class="entry-caption">The four options. Only the last one has no USB electronics between the cell and the board.</span></span></p>
+<div class="color-table">
 <table>
 	<thead>
 			<tr>
@@ -192,63 +197,70 @@
 	<tbody>
 			<tr>
 					<td>Normal power bank</td>
-					<td>No, it switches off</td>
-					<td style="text-align: right">minutes to hours</td>
-					<td>none</td>
-					<td>Projects that always draw enough current</td>
+					<td><span class="c-bad">No, it switches off</span></td>
+					<td style="text-align: right"><span class="c-bad">minutes to hours</span></td>
+					<td><span class="c-good">none</span></td>
+					<td>Devices that always draw enough current, not timed ones</td>
 			</tr>
 			<tr>
 					<td>Power bank + keep-alive module, pulsing</td>
-					<td>Usually</td>
-					<td style="text-align: right">about 3 weeks</td>
-					<td>none</td>
-					<td>A bank you already own</td>
+					<td><span class="c-mid">Usually</span></td>
+					<td style="text-align: right"><span class="c-mid">about 3 weeks</span></td>
+					<td><span class="c-good">none</span></td>
+					<td>Only if you already have both, the module is hard to find</td>
 			</tr>
 			<tr>
 					<td>Power bank + constant 100 mA load</td>
-					<td>Yes</td>
-					<td style="text-align: right">about 2.5 days</td>
-					<td>none</td>
+					<td><span class="c-good">Yes</span></td>
+					<td style="text-align: right"><span class="c-bad">about 2.5 days</span></td>
+					<td><span class="c-good">none</span></td>
 					<td>Short tests</td>
 			</tr>
 			<tr>
 					<td>&ldquo;Always on&rdquo; battery (Voltaic V25)</td>
-					<td>Yes</td>
-					<td style="text-align: right">about 3 weeks</td>
-					<td>none</td>
+					<td><span class="c-good">Yes</span></td>
+					<td style="text-align: right"><span class="c-mid">about 3 weeks</span></td>
+					<td><span class="c-good">none</span></td>
 					<td>Outdoor and solar projects</td>
 			</tr>
 			<tr>
 					<td>One 18650 cell, 3,400 mAh, on the 5V pin</td>
-					<td>Yes</td>
-					<td style="text-align: right">about 40 days</td>
-					<td>none, with a holder and plugs</td>
+					<td><span class="c-good">Yes</span></td>
+					<td style="text-align: right"><span class="c-good">about 40 days</span></td>
+					<td><span class="c-good">none, with a holder and plugs</span></td>
 					<td>Small devices</td>
 			</tr>
 			<tr>
 					<td>One 21700 cell, 5,000 mAh, on the 5V pin</td>
-					<td>Yes</td>
-					<td style="text-align: right">about 60 days</td>
-					<td>none, with a holder and plugs</td>
+					<td><span class="c-good">Yes</span></td>
+					<td style="text-align: right"><span class="c-good">about 60 days</span></td>
+					<td><span class="c-good">none, with a holder and plugs</span></td>
 					<td>My display</td>
 			</tr>
 	</tbody>
 </table>
+</div>
+<p class="color-key"><span class="c-good">Good</span> <span class="c-mid">Depends</span> <span class="c-bad">Drawback</span> For a device that sleeps and wakes up on a timer.</p>
 <p>* Estimates for a board that averages 2.5 mA, like mine. For the bare cells I count only about 70% of the capacity, because the board stops before the cell is empty.</p>
 <p><span class="entry-figure"><img src="/images/posts/how-to-power-an-esp32-runtime.png" alt="Bar chart of the estimated running times: 2.5 days with a constant load, 21 days with a pulsing module, 23 days with an always-on battery, 40 days with an 18650 cell, 60 days with a 21700 cell" width="1600" height="484" loading="lazy" decoding="async"><span class="entry-caption">Estimated running time of a board that averages 2.5 mA. My calculation, not a measurement.</span></span></p>
 <h2 id="option-1-a-power-bank-with-a-keep-alive-module">Option 1: a power bank with a keep-alive module<a class="heading-anchor" href="#option-1-a-power-bank-with-a-keep-alive-module" aria-label="Link to this section">#</a></h2>
 <p>A keep-alive module is a small USB plug that draws extra current, so that the power bank thinks a phone is connected. There are two kinds, and the difference decides whether the idea makes sense.</p>
 <ul>
-<li><strong>Constant load:</strong> a 50-ohm resistor across the output draws 100 mA all the time (<a href="https://blog.zakkemble.net/smart-power-bank-keep-alive/" title="Smart Power Bank Keep-Alive">Zak&rsquo;s Electronics Blog</a>). It works, but it empties the bank for nothing. The cheap one I tried was of this kind.</li>
+<li><strong>Constant load:</strong> a 50-ohm resistor across the output draws 100 mA all the time (<a href="https://blog.zakkemble.net/smart-power-bank-keep-alive/" title="Smart Power Bank Keep-Alive">Zak&rsquo;s Electronics Blog</a>). It works, but it takes far too much power: about 40 times what my display uses, so the bank is empty in 2.5 days. The cheap one I tried was of this kind.</li>
 <li><strong>Pulsing load:</strong> many banks don&rsquo;t need a continuous current, and a pulse of 2 seconds every 15 seconds can be enough (<a href="https://blog.zakkemble.net/smart-power-bank-keep-alive/" title="Smart Power Bank Keep-Alive">Zak&rsquo;s Electronics Blog</a>). A common design uses a 555 timer, with pulses of about 130 mA that average roughly 10 mA (<a href="https://www.tindie.com/products/plop211/power-bank-keep-alive-based-on-555-timer/" title="Power Bank Keep-Alive based on 555 Timer (SMD)">Tindie, 555-timer keep-alive by Colin Hickey</a>).</li>
 </ul>
-<p>Even the good kind uses about four times as much power as my display does. And it is not certain to work: buyers of the 555-timer module report both success and a 20,000 mAh bank that switched off anyway (<a href="https://www.tindie.com/products/plop211/power-bank-keep-alive-based-on-555-timer/" title="Power Bank Keep-Alive based on 555 Timer (SMD)">Tindie, 555-timer keep-alive by Colin Hickey</a>).</p>
+<p>Even the 555-timer kind uses about four times as much power as my display does. And it is not certain to work: its buyers report both success and a 20,000 mAh bank that switched off anyway (<a href="https://www.tindie.com/products/plop211/power-bank-keep-alive-based-on-555-timer/" title="Power Bank Keep-Alive based on 555 Timer (SMD)">Tindie, 555-timer keep-alive by Colin Hickey</a>).</p>
+<p>The pulsing kind is also hard to find. The 555-timer module above is no longer sold on Tindie (<a href="https://www.tindie.com/products/plop211/power-bank-keep-alive-based-on-555-timer/" title="Power Bank Keep-Alive based on 555 Timer (SMD)">Tindie, 555-timer keep-alive by Colin Hickey</a>), and the maker of another one has sold out and doesn&rsquo;t plan to make more (<a href="https://blog.zakkemble.net/smart-power-bank-keep-alive/" title="Smart Power Bank Keep-Alive">Zak&rsquo;s Electronics Blog</a>). I found two in stock at the end of December 2026: one for £7.50 without a case in the UK (<a href="https://thepihut.com/products/power-bank-keepalive-adjustable" title="Power Bank KeepAlive (Adjustable)">The Pi Hut</a>), and one for 49 Swedish kronor in Sweden (<a href="https://www.electrokit.com/en/powerbank-keep-alive-device" title="Powerbank Keep-Alive Device">Electrokit</a>). Shipping comes on top. That is expensive for a timer and a resistor, when the constant-load kind costs about €3 on AliExpress.</p>
 <p>If your ESP32 has a free pin, it can make the pulse itself with a transistor (<a href="https://github.com/Staubgeborener/ESP32_KeepPowerbankAlive" title="ESP32_KeepPowerbankAlive">Staubgeborener on GitHub</a>). But then it has to wake up for every pulse.</p>
 <p>Before you buy, look for a &ldquo;low current&rdquo; mode on the power bank. The ones I found switch off after two to four hours, so they suit headphones, not a display that sleeps for longer.</p>
-<h2 id="option-2-a-battery-that-is-made-to-stay-on">Option 2: a battery that is made to stay on<a class="heading-anchor" href="#option-2-a-battery-that-is-made-to-stay-on" aria-label="Link to this section">#</a></h2>
+<aside class="callout callout-important">
+  <p class="callout-title"><i class="fa fa-exclamation-circle"></i>No regular power bank for timed projects</p>
+  <p>Without a module the bank switches off while the board sleeps. A constant load takes too much power. A pulsing module is hard to find, expensive for what it is, and doesn&rsquo;t work with every bank. So for a device that wakes up on a timer, I would rule out a regular power bank.</p>
+</aside><h2 id="option-2-a-battery-that-is-made-to-stay-on">Option 2: a battery that is made to stay on<a class="heading-anchor" href="#option-2-a-battery-that-is-made-to-stay-on" aria-label="Link to this section">#</a></h2>
 <p>Some batteries are built for this. Voltaic&rsquo;s V25 has no low-current cutoff on its USB-A ports (<a href="https://voltaicsystems.com/v25/" title="V25 USB Battery Pack">Voltaic Systems, V25</a>). Its own electronics use about 26 mW all the time (<a href="https://voltaicsystems.com/v25/" title="V25 USB Battery Pack">Voltaic Systems, V25</a>). That is twice what my display needs, so most of the energy goes into staying on. It is still the simplest solution if you also want to charge from a solar panel.</p>
 <h2 id="option-3-a-37-v-lithium-cell">Option 3: a 3.7 V lithium cell<a class="heading-anchor" href="#option-3-a-37-v-lithium-cell" aria-label="Link to this section">#</a></h2>
 <p>A lithium-ion cell has 4.2 V when full, about 3.7 V on average, and should not go below 3.0 V (<a href="https://batteryuniversity.com/article/bu-501-basics-about-discharging" title="BU-501: Basics about Discharging">Battery University</a>). The question is where to connect it.</p>
+<div class="color-table">
 <table>
 	<thead>
 			<tr>
@@ -260,21 +272,22 @@
 	<tbody>
 			<tr>
 					<td>3V3</td>
-					<td><strong>Never</strong></td>
+					<td><span class="c-bad">Never</span></td>
 					<td>The chip&rsquo;s absolute maximum is 3.6 V, and a full cell has 4.2 V</td>
 			</tr>
 			<tr>
 					<td>5V or VIN</td>
-					<td>Only if the board allows it</td>
+					<td><span class="c-mid">Only if the board allows it</span></td>
 					<td>The voltage regulator needs some headroom</td>
 			</tr>
 			<tr>
 					<td>Battery connector</td>
-					<td>Yes</td>
+					<td><span class="c-good">Yes</span></td>
 					<td>It is made for it, usually with a charger</td>
 			</tr>
 	</tbody>
 </table>
+</div>
 <p>The 3.6 V limit is in the data sheet (<a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" title="ESP32 Series Datasheet v5.3">Espressif, ESP32 Series Datasheet</a>).</p>
 <p>The 5V pin is the interesting one. Many cheap boards use an AMS1117 regulator, which needs about 4.4 V at full load to deliver 3.3 V, more than a full lithium cell has (<a href="https://jlcpcb.com/blog/esp32-power-consumption-explained" title="ESP32 Power Consumption: Modes, Deep Sleep &amp; Battery Life">JLCPCB</a>). Such a board may start, and then reset as soon as Wi-Fi turns on.</p>
 <p>Other boards are designed for it. The 5V pin of my Waveshare e-paper driver board accepts 3.6 to 5.5 V and &ldquo;can be powered by a lithium battery&rdquo; (<a href="https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board" title="E-Paper ESP32 Driver Board">Waveshare Wiki</a>). So check the wiki page or the regulator before you connect anything.</p>
@@ -311,7 +324,7 @@
 <li><strong>Don&rsquo;t short the contacts,</strong> and don&rsquo;t carry loose cells together with metal objects (<a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/conclusion" title="Li-Ion &amp; LiPoly Batteries">Adafruit Learning System, Li-Ion batteries</a>).</li>
 </ul>
 <h2 id="what-i-would-do">What I would do<a class="heading-anchor" href="#what-i-would-do" aria-label="Link to this section">#</a></h2>
-<p>For a board that accepts 3.6 V, I would take a protected 21700 cell in a holder, with plugs on the leads. For a new project, I would buy a board with a battery connector. A power bank with a pulsing keep-alive module is a good answer only if both are already in the drawer.</p>
+<p>For a board that accepts 3.6 V, I would take a protected 21700 cell in a holder, with plugs on the leads. For a new project, I would buy a board with a battery connector. I would not use a regular power bank for anything that runs on a timer.</p>
 
     </article>
 
@@ -333,6 +346,14 @@
           <span class="post-related-text">
             <strong>Air quality monitoring IoT – Arduino &amp; sensors connected to a Raspberry Pi</strong>
             
+          </span>
+        </a>
+      
+        <a class="post-related-card" href="/posts/what-gets-funded-crowdfunding-2026/">
+          <img src="/images/posts/what-gets-funded-crowdfunding-2026-card.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>What Got Funded in 2026: Kickstarter, Gamefound and Indiegogo</strong>
+            <span>The biggest crowdfunding campaigns of 2026, what they have in common, and what the average project …</span>
           </span>
         </a>
       
