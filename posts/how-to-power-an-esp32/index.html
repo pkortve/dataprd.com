@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell | Dataprd.Com</title>
+  <meta name="description" content="Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering." />
+<link rel="canonical" href="https://dataprd.com/posts/how-to-power-an-esp32/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="alternate" type="application/rss+xml" title="Dataprd.Com" href="https://dataprd.com/index.xml" />
+<meta property="og:site_name" content="Dataprd.Com" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell" />
+<meta property="og:description" content="Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering." />
+<meta property="og:url" content="https://dataprd.com/posts/how-to-power-an-esp32/" />
+<meta property="og:image" content="https://dataprd.com/images/posts/how-to-power-an-esp32.png" />
+<meta property="og:image:width" content="1760" />
+<meta property="og:image:height" content="640" />
+<meta property="article:published_time" content="2026-12-29T16:00:00Z" />
+<meta property="article:modified_time" content="2026-12-29T16:00:00Z" />
+<meta property="article:author" content="Peter Kortvelyesi" />
+<meta property="article:section" content="Electronics" />
+<meta property="article:tag" content="esp32" />
+<meta property="article:tag" content="batteries" />
+<meta property="article:tag" content="18650" />
+<meta property="article:tag" content="power bank" />
+<meta property="article:tag" content="deep sleep" />
+<meta property="article:tag" content="iot" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell" />
+<meta name="twitter:description" content="Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering." />
+<meta name="twitter:image" content="https://dataprd.com/images/posts/how-to-power-an-esp32.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://dataprd.com/posts/how-to-power-an-esp32/#article","@type":"BlogPosting","articleSection":"Electronics","author":{"@id":"https://dataprd.com/#author"},"dateModified":"2026-12-29T16:00:00Z","datePublished":"2026-12-29T16:00:00Z","description":"Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and how to connect a 3.7 V lithium cell with pins and no soldering.","headline":"How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell","image":"https://dataprd.com/images/posts/how-to-power-an-esp32.png","inLanguage":"en-US","isPartOf":{"@id":"https://dataprd.com/#website"},"keywords":"esp32, batteries, 18650, power bank, deep sleep, iot","mainEntityOfPage":"https://dataprd.com/posts/how-to-power-an-esp32/","publisher":{"@id":"https://dataprd.com/#author"},"wordCount":1520},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://dataprd.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://dataprd.com/categories/electronics/","name":"Electronics","position":2},{"@type":"ListItem","name":"How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell","position":3}]},{"@id":"https://dataprd.com/#website","@type":"WebSite","description":"Blog on data analytics, data architecture, cloud based data environments","inLanguage":"en-US","name":"Dataprd.Com","publisher":{"@id":"https://dataprd.com/#author"},"url":"https://dataprd.com/"},{"@id":"https://dataprd.com/#author","@type":"Person","image":"https://dataprd.com/images/uploads/2014/02/Peter_Kortvelyesi.jpg","jobTitle":"Data Solution Architect","name":"Peter Kortvelyesi","sameAs":["https://www.linkedin.com/in/kortve"],"url":"https://dataprd.com/about/"}]}</script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="body page">
+
+<div id="wrap" class="container clr">
+
+  <div class="container-left clr">
+
+    <header id="masthead" class="site-header clr" role="banner">
+      <div class="logo">
+        
+        <p class="site-title"><a href="/" rel="home">Dataprd.Com</a></p>
+        
+        <p class="site-description">Blog on data analytics, data architecture, cloud based data environments</p>
+      </div>
+    </header>
+
+    <a href="javascript:void(0)" id="toggle-btn" aria-label="Toggle menu"><i class="fa fa-bars"></i></a>
+
+    <div id="toggle-wrap" class="clr">
+
+      <div id="navbar" class="navbar clr">
+        <nav id="site-navigation" class="navigation main-navigation clr" role="navigation">
+          <ul class="nav-menu dropdown-menu">
+            <li>
+              <a href="/">Home</a>
+            </li>
+            
+            <li>
+              <a href="/categories/cluster-based-data-analytics-tutorials/">Cluster Based Data Analytics Tutorials</a>
+            </li>
+            
+            <li>
+              <a href="/categories/data-security/">Data Security</a>
+            </li>
+            
+            <li>
+              <a href="/categories/data-analytics-tools/">Data Analytics Tools</a>
+            </li>
+            
+            <li>
+              <a href="/categories/electronics/">Electronics</a>
+            </li>
+            
+            <li>
+              <a href="/categories/project--knowledge-management/">Project &amp; Knowledge Management</a>
+            </li>
+            
+            <li>
+              <a href="/categories/data-governance/">Data Governance</a>
+            </li>
+            
+            
+            <li>
+              <a href="/about/">About</a>
+            </li>
+            
+          </ul>
+        </nav>
+      </div>
+
+      <div id="secondary" class="sidebar-container" role="complementary">
+        <div class="sidebar-inner widget-area">
+          
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="main" class="container-right site-main row clr">
+    
+<div id="primary" class="content-area clr">
+  <div id="content" class="site-content boxed" role="main">
+
+    <header class="post-header">
+      <h1 class="post-header-title">How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell</h1>
+      <ul class="meta single-meta clr">
+        <li><i class="fa fa-clock-o"></i>December 29, 2026</li>
+        
+        <li><i class="fa fa-folder-open"></i>
+          <a href="/categories/electronics/">Electronics</a>
+        </li>
+        
+        <li><i class="fa fa-book"></i>8 min read</li>
+      </ul>
+    </header>
+
+    
+    <div class="post-hero">
+      <img src="/images/posts/how-to-power-an-esp32.png" alt="" width="1760" height="640">
+    </div>
+    
+
+    
+    <aside class="post-tldr">
+      <p class="post-tldr-title">In short</p>
+      <ul><li>A normal power bank switches off, because a sleeping ESP32 draws too little current to look like a device.</li><li>A keep-alive module fixes that by wasting power. In my estimate a 10,000 mAh bank then lasts 3 weeks with a pulsing module, and 2.5 days with a constant 100 mA load.</li><li>A single 3.7 V lithium cell on the 5V pin lasts longer than either, if the board accepts battery voltage there. Many cheap boards don&rsquo;t.</li><li>You don&rsquo;t have to solder: a cell holder with a plug, or with leads crimped to female jumper connectors, pushes straight onto the board.</li></ul>
+    </aside>
+    
+
+    
+    <details class="post-toc" open>
+      <summary>Contents</summary>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#why-this-is-harder-than-it-looks">Why this is harder than it looks</a></li>
+    <li><a href="#the-four-options">The four options</a></li>
+    <li><a href="#option-1-a-power-bank-with-a-keep-alive-module">Option 1: a power bank with a keep-alive module</a></li>
+    <li><a href="#option-2-a-battery-that-is-made-to-stay-on">Option 2: a battery that is made to stay on</a></li>
+    <li><a href="#option-3-a-37-v-lithium-cell">Option 3: a 3.7 V lithium cell</a>
+      <ul>
+        <li><a href="#without-soldering">Without soldering</a></li>
+        <li><a href="#what-about-the-cheap-battery-shields">What about the cheap battery shields?</a></li>
+      </ul>
+    </li>
+    <li><a href="#how-long-will-it-last">How long will it last?</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#what-i-would-do">What I would do</a></li>
+  </ul>
+</nav>
+    </details>
+    
+
+    <article class="entry clr longform">
+      <p>My <a href="/posts/eink-weather-dashboard/">e-ink weather display</a> sleeps for two hours, wakes for half a minute and sleeps again. It should be the perfect battery device. Finding a battery that agrees is harder than it sounds.</p>
+<p>This post compares the four options I looked at: a power bank, a power bank with a keep-alive module, an &ldquo;always on&rdquo; battery, and a bare 3.7 V lithium cell. The last one also works without soldering.</p>
+<aside class="callout callout-note">
+  <p class="callout-title"><i class="fa fa-info-circle"></i>What is measured and what is estimated</p>
+  <p>Voltages, currents and limits come from the linked data sheets and product pages. The running times are my own calculations, with the formula below. I have not run each setup until it was empty.</p>
+</aside><h2 id="why-this-is-harder-than-it-looks">Why this is harder than it looks<a class="heading-anchor" href="#why-this-is-harder-than-it-looks" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The chip:</strong> an ESP32 needs only 10 µA in deep sleep (<a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" title="ESP32 Series Datasheet v5.3">Espressif, ESP32 Series Datasheet</a>). While it transmits over Wi-Fi it draws up to 240 mA (<a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" title="ESP32 Series Datasheet v5.3">Espressif, ESP32 Series Datasheet</a>).</li>
+<li><strong>The board:</strong> a typical development board draws about 6.5 mA in deep sleep, because the voltage regulator, the power LED and the USB chip stay on (<a href="https://jlcpcb.com/blog/esp32-power-consumption-explained" title="ESP32 Power Consumption: Modes, Deep Sleep &amp; Battery Life">JLCPCB</a>). Low-power boards do much better: Adafruit gives 100 µA for its ESP32 Feather V2 (<a href="https://learn.adafruit.com/adafruit-esp32-feather-v2/power-management" title="Low Power Usage, Adafruit ESP32 Feather V2">Adafruit Learning System, ESP32 Feather V2</a>).</li>
+<li><strong>The power bank:</strong> most of them switch off when they see no current draw (<a href="https://voltaicsystems.com/always-on/" title="Always On Battery Packs for IoT">Voltaic Systems, Always On batteries</a>). The limit differs by model; one maker&rsquo;s power bank needs at least 100 mA to stay on (<a href="https://github.com/Staubgeborener/ESP32_KeepPowerbankAlive" title="ESP32_KeepPowerbankAlive">Staubgeborener on GitHub</a>).</li>
+</ul>
+<p>So the quieter your project is, the more likely the power bank is to switch it off.</p>
+<h2 id="the-four-options">The four options<a class="heading-anchor" href="#the-four-options" aria-label="Link to this section">#</a></h2>
+<p><span class="entry-figure"><img src="/images/posts/how-to-power-an-esp32-options.png" alt="Four wiring diagrams: a power bank with a USB cable, a power bank with a keep-alive module in the second port, an always-on battery, and a 3.7 volt cell in a holder connected to the 5V and GND pins" width="1600" height="736" loading="lazy" decoding="async"><span class="entry-caption">The four options. Only the last one has no USB electronics between the cell and the board.</span></span></p>
+<table>
+	<thead>
+			<tr>
+					<th>Option</th>
+					<th>Stays on?</th>
+					<th style="text-align: right">Running time*</th>
+					<th>Soldering</th>
+					<th>Best for</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Normal power bank</td>
+					<td>No, it switches off</td>
+					<td style="text-align: right">minutes to hours</td>
+					<td>none</td>
+					<td>Projects that always draw enough current</td>
+			</tr>
+			<tr>
+					<td>Power bank + keep-alive module, pulsing</td>
+					<td>Usually</td>
+					<td style="text-align: right">about 3 weeks</td>
+					<td>none</td>
+					<td>A bank you already own</td>
+			</tr>
+			<tr>
+					<td>Power bank + constant 100 mA load</td>
+					<td>Yes</td>
+					<td style="text-align: right">about 2.5 days</td>
+					<td>none</td>
+					<td>Short tests</td>
+			</tr>
+			<tr>
+					<td>&ldquo;Always on&rdquo; battery (Voltaic V25)</td>
+					<td>Yes</td>
+					<td style="text-align: right">about 3 weeks</td>
+					<td>none</td>
+					<td>Outdoor and solar projects</td>
+			</tr>
+			<tr>
+					<td>One 18650 cell, 3,400 mAh, on the 5V pin</td>
+					<td>Yes</td>
+					<td style="text-align: right">about 40 days</td>
+					<td>none, with a holder and plugs</td>
+					<td>Small devices</td>
+			</tr>
+			<tr>
+					<td>One 21700 cell, 5,000 mAh, on the 5V pin</td>
+					<td>Yes</td>
+					<td style="text-align: right">about 60 days</td>
+					<td>none, with a holder and plugs</td>
+					<td>My display</td>
+			</tr>
+	</tbody>
+</table>
+<p>* Estimates for a board that averages 2.5 mA, like mine. For the bare cells I count only about 70% of the capacity, because the board stops before the cell is empty.</p>
+<p><span class="entry-figure"><img src="/images/posts/how-to-power-an-esp32-runtime.png" alt="Bar chart of the estimated running times: 2.5 days with a constant load, 21 days with a pulsing module, 23 days with an always-on battery, 40 days with an 18650 cell, 60 days with a 21700 cell" width="1600" height="484" loading="lazy" decoding="async"><span class="entry-caption">Estimated running time of a board that averages 2.5 mA. My calculation, not a measurement.</span></span></p>
+<h2 id="option-1-a-power-bank-with-a-keep-alive-module">Option 1: a power bank with a keep-alive module<a class="heading-anchor" href="#option-1-a-power-bank-with-a-keep-alive-module" aria-label="Link to this section">#</a></h2>
+<p>A keep-alive module is a small USB plug that draws extra current, so that the power bank thinks a phone is connected. There are two kinds, and the difference decides whether the idea makes sense.</p>
+<ul>
+<li><strong>Constant load:</strong> a 50-ohm resistor across the output draws 100 mA all the time (<a href="https://blog.zakkemble.net/smart-power-bank-keep-alive/" title="Smart Power Bank Keep-Alive">Zak&rsquo;s Electronics Blog</a>). It works, but it empties the bank for nothing. The cheap one I tried was of this kind.</li>
+<li><strong>Pulsing load:</strong> many banks don&rsquo;t need a continuous current, and a pulse of 2 seconds every 15 seconds can be enough (<a href="https://blog.zakkemble.net/smart-power-bank-keep-alive/" title="Smart Power Bank Keep-Alive">Zak&rsquo;s Electronics Blog</a>). A common design uses a 555 timer, with pulses of about 130 mA that average roughly 10 mA (<a href="https://www.tindie.com/products/plop211/power-bank-keep-alive-based-on-555-timer/" title="Power Bank Keep-Alive based on 555 Timer (SMD)">Tindie, 555-timer keep-alive by Colin Hickey</a>).</li>
+</ul>
+<p>Even the good kind uses about four times as much power as my display does. And it is not certain to work: buyers of the 555-timer module report both success and a 20,000 mAh bank that switched off anyway (<a href="https://www.tindie.com/products/plop211/power-bank-keep-alive-based-on-555-timer/" title="Power Bank Keep-Alive based on 555 Timer (SMD)">Tindie, 555-timer keep-alive by Colin Hickey</a>).</p>
+<p>If your ESP32 has a free pin, it can make the pulse itself with a transistor (<a href="https://github.com/Staubgeborener/ESP32_KeepPowerbankAlive" title="ESP32_KeepPowerbankAlive">Staubgeborener on GitHub</a>). But then it has to wake up for every pulse.</p>
+<p>Before you buy, look for a &ldquo;low current&rdquo; mode on the power bank. The ones I found switch off after two to four hours, so they suit headphones, not a display that sleeps for longer.</p>
+<h2 id="option-2-a-battery-that-is-made-to-stay-on">Option 2: a battery that is made to stay on<a class="heading-anchor" href="#option-2-a-battery-that-is-made-to-stay-on" aria-label="Link to this section">#</a></h2>
+<p>Some batteries are built for this. Voltaic&rsquo;s V25 has no low-current cutoff on its USB-A ports (<a href="https://voltaicsystems.com/v25/" title="V25 USB Battery Pack">Voltaic Systems, V25</a>). Its own electronics use about 26 mW all the time (<a href="https://voltaicsystems.com/v25/" title="V25 USB Battery Pack">Voltaic Systems, V25</a>). That is twice what my display needs, so most of the energy goes into staying on. It is still the simplest solution if you also want to charge from a solar panel.</p>
+<h2 id="option-3-a-37-v-lithium-cell">Option 3: a 3.7 V lithium cell<a class="heading-anchor" href="#option-3-a-37-v-lithium-cell" aria-label="Link to this section">#</a></h2>
+<p>A lithium-ion cell has 4.2 V when full, about 3.7 V on average, and should not go below 3.0 V (<a href="https://batteryuniversity.com/article/bu-501-basics-about-discharging" title="BU-501: Basics about Discharging">Battery University</a>). The question is where to connect it.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Pin</th>
+					<th>Connect a bare cell?</th>
+					<th>Why</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>3V3</td>
+					<td><strong>Never</strong></td>
+					<td>The chip&rsquo;s absolute maximum is 3.6 V, and a full cell has 4.2 V</td>
+			</tr>
+			<tr>
+					<td>5V or VIN</td>
+					<td>Only if the board allows it</td>
+					<td>The voltage regulator needs some headroom</td>
+			</tr>
+			<tr>
+					<td>Battery connector</td>
+					<td>Yes</td>
+					<td>It is made for it, usually with a charger</td>
+			</tr>
+	</tbody>
+</table>
+<p>The 3.6 V limit is in the data sheet (<a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" title="ESP32 Series Datasheet v5.3">Espressif, ESP32 Series Datasheet</a>).</p>
+<p>The 5V pin is the interesting one. Many cheap boards use an AMS1117 regulator, which needs about 4.4 V at full load to deliver 3.3 V, more than a full lithium cell has (<a href="https://jlcpcb.com/blog/esp32-power-consumption-explained" title="ESP32 Power Consumption: Modes, Deep Sleep &amp; Battery Life">JLCPCB</a>). Such a board may start, and then reset as soon as Wi-Fi turns on.</p>
+<p>Other boards are designed for it. The 5V pin of my Waveshare e-paper driver board accepts 3.6 to 5.5 V and &ldquo;can be powered by a lithium battery&rdquo; (<a href="https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board" title="E-Paper ESP32 Driver Board">Waveshare Wiki</a>). So check the wiki page or the regulator before you connect anything.</p>
+<h3 id="without-soldering">Without soldering<a class="heading-anchor" href="#without-soldering" aria-label="Link to this section">#</a></h3>
+<p>You need three things: a cell, a holder, and a board that already has pin headers.</p>
+<ol>
+<li><strong>A holder with leads.</strong> Holders for 18650 and 21700 cells cost very little. Some have a JST PH plug, others have bare wires.</li>
+<li><strong>Female jumper connectors on the leads.</strong> Use a holder that already has them, crimp them on, or join the wires to ready-made jumper leads with lever connectors. They push onto the board&rsquo;s pins.</li>
+<li><strong>Red to 5V, black to GND.</strong> Check it with a multimeter before you plug it in. A reversed cell destroys a board in an instant.</li>
+<li><strong>Put the cell in last,</strong> when everything else is connected.</li>
+</ol>
+<p>If you choose the board after the battery, it gets easier still. The FireBeetle 2 ESP32-E has a PH2.0 battery connector and a charging circuit (<a href="https://www.dfrobot.com/product-2195.html" title="FireBeetle 2 ESP32-E IoT Microcontroller">DFRobot, FireBeetle 2 ESP32-E</a>). The Adafruit Feather V2 charges a battery over USB-C (<a href="https://www.adafruit.com/product/5400" title="Adafruit ESP32 Feather V2">Adafruit, ESP32 Feather V2</a>). Buy a version with the headers already soldered, plug the battery in, and you are done. Check the polarity here too, because battery plugs are not wired the same way by every seller.</p>
+<h3 id="what-about-the-cheap-battery-shields">What about the cheap battery shields?<a class="heading-anchor" href="#what-about-the-cheap-battery-shields" aria-label="Link to this section">#</a></h3>
+<p>An 18650 shield costs a few dollars, holds the cell, charges it, and has pins with 5 V and 3 V (<a href="https://www.cnx-software.com/2018/01/29/2-usb-18650-battery-shield-powers-arduino-esp32-and-other-low-power-boards-with-a-18650-battery/" title="$2 USB &quot;18650 Battery Shield&quot; Powers Arduino, ESP32, and Other Low Power Boards with a 18650 Battery">CNX Software</a>). It looks like the perfect no-solder solution, but some versions behave like a power bank. One forum user&rsquo;s two-cell shield switched off at low current, and its &ldquo;hold&rdquo; switch turned on a resistor that emptied the pack in half a day (<a href="https://forum.arduino.cc/t/18650-battery-shield-normal-hold-switch/1093451" title="18650 Battery Shield normal/hold switch">Arduino Forum</a>). A single-cell &ldquo;V3&rdquo; version stayed on for another user in the same thread (<a href="https://forum.arduino.cc/t/18650-battery-shield-normal-hold-switch/1093451" title="18650 Battery Shield normal/hold switch">Arduino Forum</a>).</p>
+<h2 id="how-long-will-it-last">How long will it last?<a class="heading-anchor" href="#how-long-will-it-last" aria-label="Link to this section">#</a></h2>
+<p>Take the average current of the whole board, not of the chip:</p>
+<div class="code-block"><div class="code-label">Battery life of a sleeping board</div>
+  <div class="highlight" title="Battery life of a sleeping board"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>sleep_ma  <span style="color:#0550ae">=</span> <span style="color:#0550ae">2.0</span>      <span style="color:#57606a"># board asleep (upper limit for my board)</span>
+</span></span><span style="display:flex;"><span>awake_ma  <span style="color:#0550ae">=</span> <span style="color:#0550ae">100</span>      <span style="color:#57606a"># average while awake</span>
+</span></span><span style="display:flex;"><span>awake_s   <span style="color:#0550ae">=</span> <span style="color:#0550ae">35</span>       <span style="color:#57606a"># seconds per wake-up</span>
+</span></span><span style="display:flex;"><span>wakes     <span style="color:#0550ae">=</span> <span style="color:#0550ae">9</span>        <span style="color:#57606a"># wake-ups per day</span>
+</span></span><span style="display:flex;"><span>usable    <span style="color:#0550ae">=</span> <span style="color:#0550ae">0.7</span>      <span style="color:#57606a"># share of the capacity you can really use</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>average <span style="color:#0550ae">=</span> sleep_ma <span style="color:#0550ae">+</span> awake_ma <span style="color:#0550ae">*</span> awake_s <span style="color:#0550ae">*</span> wakes <span style="color:#0550ae">/</span> <span style="color:#0550ae">86400</span>
+</span></span><span style="display:flex;"><span>days    <span style="color:#0550ae">=</span> <span style="color:#0550ae">5000</span> <span style="color:#0550ae">*</span> usable <span style="color:#0550ae">/</span> average <span style="color:#0550ae">/</span> <span style="color:#0550ae">24</span>      <span style="color:#57606a"># 5,000 mAh cell</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#6639ba">round</span><span style="color:#1f2328">(</span>average<span style="color:#1f2328">,</span> <span style="color:#0550ae">2</span><span style="color:#1f2328">),</span> <span style="color:#0a3069">&#34;mA,&#34;</span><span style="color:#1f2328">,</span> <span style="color:#6639ba">round</span><span style="color:#1f2328">(</span>days<span style="color:#1f2328">),</span> <span style="color:#0a3069">&#34;days&#34;</span><span style="color:#1f2328">)</span>   <span style="color:#57606a"># 2.36 mA, 62 days</span></span></span></code></pre></div>
+</div><p>Play with the numbers and one thing becomes clear: for a device that sleeps this much, the sleep current decides everything. With a board that sleeps at 0.1 mA, the same cell would last most of a year in this calculation. A bigger battery only doubles the time, a better board multiplies it.</p>
+<p>On the Waveshare board, the second DIP switch turns off the USB chip (<a href="https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board" title="E-Paper ESP32 Driver Board">Waveshare Wiki</a>). That is free, and it matters more than the battery.</p>
+<h2 id="safety">Safety<a class="heading-anchor" href="#safety" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Use a protected cell or a protection board:</strong> most devices stop at the end-of-discharge voltage to protect the battery (<a href="https://batteryuniversity.com/article/bu-501-basics-about-discharging" title="BU-501: Basics about Discharging">Battery University</a>), but a bare cell has nothing that does this.</li>
+<li><strong>Never solder to the cell itself:</strong> use a holder instead (<a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/conclusion" title="Li-Ion &amp; LiPoly Batteries">Adafruit Learning System, Li-Ion batteries</a>).</li>
+<li><strong>Charge it with a proper lithium charger,</strong> outside the device if the board has none (<a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/conclusion" title="Li-Ion &amp; LiPoly Batteries">Adafruit Learning System, Li-Ion batteries</a>).</li>
+<li><strong>Don&rsquo;t short the contacts,</strong> and don&rsquo;t carry loose cells together with metal objects (<a href="https://learn.adafruit.com/li-ion-and-lipoly-batteries/conclusion" title="Li-Ion &amp; LiPoly Batteries">Adafruit Learning System, Li-Ion batteries</a>).</li>
+</ul>
+<h2 id="what-i-would-do">What I would do<a class="heading-anchor" href="#what-i-would-do" aria-label="Link to this section">#</a></h2>
+<p>For a board that accepts 3.6 V, I would take a protected 21700 cell in a holder, with plugs on the leads. For a new project, I would buy a board with a battery connector. A power bank with a pulsing keep-alive module is a good answer only if both are already in the drawer.</p>
+
+    </article>
+
+    
+    <aside class="post-related">
+      <p class="post-related-title">Related reading</p>
+      <div class="post-related-grid">
+      
+        <a class="post-related-card" href="/posts/eink-weather-dashboard/">
+          <img src="/images/posts/eink-weather-dashboard-card.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>A 7.5-inch E-ink Weather &amp; Calendar Dashboard Powered by ESP32</strong>
+            <span>A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON …</span>
+          </span>
+        </a>
+      
+        <a class="post-related-card" href="/posts/arduino-raspberry-air-quality-iot/">
+          <img src="/images/posts/arduino-raspberry-air-quality-iot.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>Air quality monitoring IoT – Arduino &amp; sensors connected to a Raspberry Pi</strong>
+            
+          </span>
+        </a>
+      
+        <a class="post-related-card" href="/posts/stream-deck-live-dashboard-plugin/">
+          <img src="/images/posts/stream-deck-live-dashboard-plugin-card.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin</strong>
+            <span>One small Node plugin, no bundler: keys that show Claude usage limits, weather and air quality, …</span>
+          </span>
+        </a>
+      
+      </div>
+    </aside>
+    
+
+    
+    <div class="post-tags clr">
+      <a href="/tags/esp32/">Esp32</a><a href="/tags/batteries/">Batteries</a><a href="/tags/18650/">18650</a><a href="/tags/power-bank/">Power Bank</a><a href="/tags/deep-sleep/">Deep Sleep</a><a href="/tags/iot/">Iot</a>
+    </div>
+    
+
+    <nav class="single-nav clr">
+      
+      <div class="single-nav-left col span_12 clr-margin">
+        <a href="/posts/web-analytics-comparison/">&larr; Web Analytics Compared: Cloudflare, Umami, Google and the Others</a>
+      </div>
+      
+      
+      <div class="single-nav-right col span_12">
+        <a href="/posts/stream-deck-live-dashboard-plugin/">Turning an Elgato Stream Deck into a Live Dashboard with a Custom Plugin &rarr;</a>
+      </div>
+      
+    </nav>
+
+  </div>
+</div>
+
+  </div>
+
+</div>
+
+<div id="copyright">
+  <p>&copy; 2026 Dataprd.Com</p>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('toggle-btn');
+  var wrap = document.getElementById('toggle-wrap');
+  if(btn && wrap) {
+    btn.addEventListener('click', function(){
+      wrap.style.display = wrap.style.display === 'block' ? 'none' : 'block';
+    });
+  }
+  
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('.longform .code-block').forEach(function(block){
+    var code = block.querySelector('pre code') || block.querySelector('pre');
+    if (!code) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'code-copy';
+    b.textContent = 'Copy';
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(code.innerText).then(function(){
+        b.textContent = 'Copied';
+        setTimeout(function(){ b.textContent = 'Copy'; }, 1500);
+      });
+    });
+    block.appendChild(b);
+  });
+})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cd5beeb0c21f4cb29e5d1638c8b037da"}'></script>
+</body>
+</html>

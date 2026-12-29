@@ -3,27 +3,39 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dataprd.com/posts/</loc>
-    <lastmod>2026-12-04T19:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T18:30:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+  </url><url>
+    <loc>https://dataprd.com/posts/google-trends-ideas-2026-2027/</loc>
+    <lastmod>2026-12-29T18:30:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/categories/</loc>
-    <lastmod>2026-12-04T19:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T18:30:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+  </url><url>
+    <loc>https://dataprd.com/categories/data-analytics-tools/</loc>
+    <lastmod>2026-12-29T18:30:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/</loc>
-    <lastmod>2026-12-04T19:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T18:30:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+  </url><url>
+    <loc>https://dataprd.com/posts/web-analytics-comparison/</loc>
+    <lastmod>2026-12-29T17:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/categories/electronics/</loc>
-    <lastmod>2026-12-04T19:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T16:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+  </url><url>
+    <loc>https://dataprd.com/posts/how-to-power-an-esp32/</loc>
+    <lastmod>2026-12-29T16:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/posts/stream-deck-live-dashboard-plugin/</loc>
     <lastmod>2026-12-04T19:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-  </url><url>
-    <loc>https://dataprd.com/categories/data-analytics-tools/</loc>
-    <lastmod>2026-08-15T09:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/posts/llm-price-list-extraction/</loc>
@@ -43,7 +55,7 @@
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/posts/eink-weather-dashboard/</loc>
-    <lastmod>2026-06-03T12:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T14:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
   </url><url>
     <loc>https://dataprd.com/posts/arduino-raspberry-air-quality-iot/</loc>

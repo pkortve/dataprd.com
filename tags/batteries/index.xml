@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Batteries on Dataprd.Com</title>
+		<link>https://dataprd.com/tags/batteries/</link>
+		<description>Recent content in Batteries on Dataprd.Com</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 29 Dec 2026 16:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://dataprd.com/tags/batteries/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell</title>
+				<link>https://dataprd.com/posts/how-to-power-an-esp32/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/posts/how-to-power-an-esp32/</guid>
+				<description>&lt;p&gt;My &lt;a href=&#34;https://dataprd.com/posts/eink-weather-dashboard/&#34;&gt;e-ink weather display&lt;/a&gt; sleeps for two hours, wakes for half a minute and sleeps again. It should be the perfect battery device. Finding a battery that agrees is harder than it sounds.&lt;/p&gt;&#xA;&lt;p&gt;This post compares the four options I looked at: a power bank, a power bank with a keep-alive module, an &amp;ldquo;always on&amp;rdquo; battery, and a bare 3.7 V lithium cell. The last one also works without soldering.&lt;/p&gt;&#xA;&lt;aside class=&#34;callout callout-note&#34;&gt;&#xA;  &lt;p class=&#34;callout-title&#34;&gt;&lt;i class=&#34;fa fa-info-circle&#34;&gt;&lt;/i&gt;What is measured and what is estimated&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

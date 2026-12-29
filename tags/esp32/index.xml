@@ -10,15 +10,22 @@
 		
 		
 		
-			<lastBuildDate>Wed, 03 Jun 2026 12:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 16:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://dataprd.com/tags/esp32/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell</title>
+				<link>https://dataprd.com/posts/how-to-power-an-esp32/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/posts/how-to-power-an-esp32/</guid>
+				<description>&lt;p&gt;My &lt;a href=&#34;https://dataprd.com/posts/eink-weather-dashboard/&#34;&gt;e-ink weather display&lt;/a&gt; sleeps for two hours, wakes for half a minute and sleeps again. It should be the perfect battery device. Finding a battery that agrees is harder than it sounds.&lt;/p&gt;&#xA;&lt;p&gt;This post compares the four options I looked at: a power bank, a power bank with a keep-alive module, an &amp;ldquo;always on&amp;rdquo; battery, and a bare 3.7 V lithium cell. The last one also works without soldering.&lt;/p&gt;&#xA;&lt;aside class=&#34;callout callout-note&#34;&gt;&#xA;  &lt;p class=&#34;callout-title&#34;&gt;&lt;i class=&#34;fa fa-info-circle&#34;&gt;&lt;/i&gt;What is measured and what is estimated&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>A 7.5-inch E-ink Weather &amp; Calendar Dashboard Powered by ESP32</title>
 				<link>https://dataprd.com/posts/eink-weather-dashboard/</link>
 				<pubDate>Wed, 03 Jun 2026 12:00:00 +0000</pubDate>
 				<guid>https://dataprd.com/posts/eink-weather-dashboard/</guid>
-				<description>&lt;p&gt;A dedicated weather and calendar display for the wall: a Waveshare 7.5&amp;quot; three-colour e-ink panel driven by an ESP32. It holds its image with no power, has no backlight, and reads the same PHP proxies as the &lt;a href=&#34;https://dataprd.com/posts/personal-dashboard-glance/&#34;&gt;Glance dashboard&lt;/a&gt;. It refreshes every two hours.&lt;/p&gt;&#xA;&lt;p&gt;&lt;span class=&#34;entry-figure&#34;&gt;&lt;img src=&#34;https://dataprd.com/images/posts/eink-dashboard-render.png&#34; alt=&#34;The rendered dashboard: weather and air quality on the left, upcoming events on the right&#34; width=&#34;800&#34; height=&#34;480&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;span class=&#34;entry-caption&#34;&gt;Renderer output before it is packed into a bitmap. The real panel shows Hungarian; labels here are translated and the calendar entries are placeholders.&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</description>
+				<description>&lt;p&gt;A dedicated weather and calendar display for the wall: a Waveshare 7.5&amp;quot; three-colour e-ink panel driven by an ESP32. It holds its image with no power, has no backlight, and reads the same PHP proxies as the &lt;a href=&#34;https://dataprd.com/posts/personal-dashboard-glance/&#34;&gt;Glance dashboard&lt;/a&gt;. It refreshes at most every two hours, and only when something on it has changed.&lt;/p&gt;&#xA;&lt;aside class=&#34;callout callout-note&#34;&gt;&#xA;  &lt;p class=&#34;callout-title&#34;&gt;&lt;i class=&#34;fa fa-info-circle&#34;&gt;&lt;/i&gt;Updated in December 2026&lt;/p&gt;&#xA;  &lt;p&gt;New since the first version: &lt;a href=&#34;#the-server-decides-when-to-wake&#34;&gt;the server sets the wake schedule&lt;/a&gt;, &lt;a href=&#34;#skipping-the-refresh-when-nothing-changed&#34;&gt;unchanged images are skipped&lt;/a&gt;, and there is a section on &lt;a href=&#34;#chasing-a-faded-image&#34;&gt;chasing a faded image&lt;/a&gt;. The &lt;a href=&#34;#power&#34;&gt;power section&lt;/a&gt; is corrected: the board draws far more in sleep than the bare chip.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

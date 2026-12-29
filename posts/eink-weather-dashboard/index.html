@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>A 7.5-inch E-ink Weather &amp; Calendar Dashboard Powered by ESP32 | Dataprd.Com</title>
-  <meta name="description" content="A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap every two hours." />
+  <meta name="description" content="A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap. The server decides when the display wakes." />
 <link rel="canonical" href="https://dataprd.com/posts/eink-weather-dashboard/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="alternate" type="application/rss+xml" title="Dataprd.Com" href="https://dataprd.com/index.xml" />
@@ -12,13 +12,13 @@
 <meta property="og:locale" content="en_US" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="A 7.5-inch E-ink Weather &amp; Calendar Dashboard Powered by ESP32" />
-<meta property="og:description" content="A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap every two hours." />
+<meta property="og:description" content="A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap. The server decides when the display wakes." />
 <meta property="og:url" content="https://dataprd.com/posts/eink-weather-dashboard/" />
 <meta property="og:image" content="https://dataprd.com/images/posts/eink-weather-dashboard.png" />
 <meta property="og:image:width" content="880" />
 <meta property="og:image:height" content="200" />
 <meta property="article:published_time" content="2026-06-03T12:00:00Z" />
-<meta property="article:modified_time" content="2026-06-03T12:00:00Z" />
+<meta property="article:modified_time" content="2026-12-29T14:00:00Z" />
 <meta property="article:author" content="Peter Kortvelyesi" />
 <meta property="article:section" content="Electronics" />
 <meta property="article:tag" content="e-ink" />
@@ -29,9 +29,9 @@
 <meta property="article:tag" content="python" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="A 7.5-inch E-ink Weather &amp; Calendar Dashboard Powered by ESP32" />
-<meta name="twitter:description" content="A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap every two hours." />
+<meta name="twitter:description" content="A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap. The server decides when the display wakes." />
 <meta name="twitter:image" content="https://dataprd.com/images/posts/eink-weather-dashboard.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://dataprd.com/posts/eink-weather-dashboard/#article","@type":"BlogPosting","articleSection":"Electronics","author":{"@id":"https://dataprd.com/#author"},"dateModified":"2026-06-03T12:00:00Z","datePublished":"2026-06-03T12:00:00Z","description":"A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap every two hours.","headline":"A 7.5-inch E-ink Weather \u0026amp; Calendar Dashboard Powered by ESP32","image":"https://dataprd.com/images/posts/eink-weather-dashboard.png","inLanguage":"en-US","isPartOf":{"@id":"https://dataprd.com/#website"},"keywords":"e-ink, esp32, waveshare, dashboard, iot, python","mainEntityOfPage":"https://dataprd.com/posts/eink-weather-dashboard/","publisher":{"@id":"https://dataprd.com/#author"},"wordCount":1986},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://dataprd.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://dataprd.com/categories/electronics/","name":"Electronics","position":2},{"@type":"ListItem","name":"A 7.5-inch E-ink Weather \u0026 Calendar Dashboard Powered by ESP32","position":3}]},{"@id":"https://dataprd.com/#website","@type":"WebSite","description":"Blog on data analytics, data architecture, cloud based data environments","inLanguage":"en-US","name":"Dataprd.Com","publisher":{"@id":"https://dataprd.com/#author"},"url":"https://dataprd.com/"},{"@id":"https://dataprd.com/#author","@type":"Person","image":"https://dataprd.com/images/uploads/2014/02/Peter_Kortvelyesi.jpg","jobTitle":"Data Solution Architect","name":"Peter Kortvelyesi","sameAs":["https://www.linkedin.com/in/kortve"],"url":"https://dataprd.com/about/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://dataprd.com/posts/eink-weather-dashboard/#article","@type":"BlogPosting","articleSection":"Electronics","author":{"@id":"https://dataprd.com/#author"},"dateModified":"2026-12-29T14:00:00Z","datePublished":"2026-06-03T12:00:00Z","description":"A Waveshare three-colour panel, an ESP32 in deep sleep, and a Python renderer that turns three JSON feeds into a 96 KB bitmap. The server decides when the display wakes.","headline":"A 7.5-inch E-ink Weather \u0026amp; Calendar Dashboard Powered by ESP32","image":"https://dataprd.com/images/posts/eink-weather-dashboard.png","inLanguage":"en-US","isPartOf":{"@id":"https://dataprd.com/#website"},"keywords":"e-ink, esp32, waveshare, dashboard, iot, python","mainEntityOfPage":"https://dataprd.com/posts/eink-weather-dashboard/","publisher":{"@id":"https://dataprd.com/#author"},"wordCount":3174},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://dataprd.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://dataprd.com/categories/electronics/","name":"Electronics","position":2},{"@type":"ListItem","name":"A 7.5-inch E-ink Weather \u0026 Calendar Dashboard Powered by ESP32","position":3}]},{"@id":"https://dataprd.com/#website","@type":"WebSite","description":"Blog on data analytics, data architecture, cloud based data environments","inLanguage":"en-US","name":"Dataprd.Com","publisher":{"@id":"https://dataprd.com/#author"},"url":"https://dataprd.com/"},{"@id":"https://dataprd.com/#author","@type":"Person","image":"https://dataprd.com/images/uploads/2014/02/Peter_Kortvelyesi.jpg","jobTitle":"Data Solution Architect","name":"Peter Kortvelyesi","sameAs":["https://www.linkedin.com/in/kortve"],"url":"https://dataprd.com/about/"}]}</script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +124,7 @@
           <a href="/categories/electronics/">Electronics</a>
         </li>
         
-        <li><i class="fa fa-book"></i>10 min read</li>
+        <li><i class="fa fa-book"></i>15 min read</li>
       </ul>
     </header>
 
@@ -137,7 +137,7 @@
     
     <aside class="post-tldr">
       <p class="post-tldr-title">In short</p>
-      <ul><li>An 800×480 black, white and red e-ink panel on the shelf shows weather, air quality and the next eight calendar events.</li><li>A Python renderer on the NAS draws the screen with Pillow and packs it into a 96,000-byte two-plane bitmap.</li><li>The ESP32 wakes every two hours, downloads the file, refreshes the panel and goes back to deep sleep.</li><li>Layout changes never touch the firmware: the renderer and the device share nothing but a byte layout.</li></ul>
+      <ul><li>An 800×480 black, white and red e-ink panel on the shelf shows weather, air quality and the next eight calendar events.</li><li>A Python renderer on the NAS draws the screen with Pillow and packs it into a 96,000-byte two-plane bitmap.</li><li>The ESP32 wakes just after each render, asks the server whether the image has changed, and refreshes the panel only if it has. It skips the night.</li><li>The server sets the length of every sleep in a response header, so the schedule can change without reflashing.</li><li>Layout changes never touch the firmware: the renderer and the device share nothing but a byte layout.</li></ul>
     </aside>
     
 
@@ -157,15 +157,24 @@
       </ul>
     </li>
     <li><a href="#the-calendar-problem">The calendar problem</a></li>
+    <li><a href="#the-server-decides-when-to-wake">The server decides when to wake</a>
+      <ul>
+        <li><a href="#skipping-the-refresh-when-nothing-changed">Skipping the refresh when nothing changed</a></li>
+      </ul>
+    </li>
     <li><a href="#power">Power</a></li>
+    <li><a href="#chasing-a-faded-image">Chasing a faded image</a></li>
   </ul>
 </nav>
     </details>
     
 
     <article class="entry clr longform">
-      <p>A dedicated weather and calendar display for the wall: a Waveshare 7.5&quot; three-colour e-ink panel driven by an ESP32. It holds its image with no power, has no backlight, and reads the same PHP proxies as the <a href="/posts/personal-dashboard-glance/">Glance dashboard</a>. It refreshes every two hours.</p>
-<p><span class="entry-figure"><img src="/images/posts/eink-dashboard-render.png" alt="The rendered dashboard: weather and air quality on the left, upcoming events on the right" width="800" height="480" loading="lazy" decoding="async"><span class="entry-caption">Renderer output before it is packed into a bitmap. The real panel shows Hungarian; labels here are translated and the calendar entries are placeholders.</span></span></p>
+      <p>A dedicated weather and calendar display for the wall: a Waveshare 7.5&quot; three-colour e-ink panel driven by an ESP32. It holds its image with no power, has no backlight, and reads the same PHP proxies as the <a href="/posts/personal-dashboard-glance/">Glance dashboard</a>. It refreshes at most every two hours, and only when something on it has changed.</p>
+<aside class="callout callout-note">
+  <p class="callout-title"><i class="fa fa-info-circle"></i>Updated in December 2026</p>
+  <p>New since the first version: <a href="#the-server-decides-when-to-wake">the server sets the wake schedule</a>, <a href="#skipping-the-refresh-when-nothing-changed">unchanged images are skipped</a>, and there is a section on <a href="#chasing-a-faded-image">chasing a faded image</a>. The <a href="#power">power section</a> is corrected: the board draws far more in sleep than the bare chip.</p>
+</aside><p><span class="entry-figure"><img src="/images/posts/eink-dashboard-render.png" alt="The rendered dashboard: weather and air quality on the left, upcoming events on the right" width="800" height="480" loading="lazy" decoding="async"><span class="entry-caption">Renderer output before it is packed into a bitmap. The real panel shows Hungarian; labels here are translated and the calendar entries are placeholders.</span></span></p>
 <h2 id="reading-the-screen">Reading the screen<a class="heading-anchor" href="#reading-the-screen" aria-label="Link to this section">#</a></h2>
 <p>The 800 by 480 panel is split in two.</p>
 <table>
@@ -217,7 +226,7 @@
 	</tbody>
 </table>
 <h2 id="the-panel">The panel<a class="heading-anchor" href="#the-panel" aria-label="Link to this section">#</a></h2>
-<p>The screen is a <strong>Waveshare 7.5&quot; (B) V2</strong>.</p>
+<p>The screen is a <strong>Waveshare 7.5&quot; (B)</strong>. Mine turned out to be the V3 (the flex cable says FPC-8612), which Waveshare drives exactly like the V2 (<a href="https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_%28B%29_Manual" title="7.5inch e-Paper HAT (B) Manual">Waveshare Wiki, 7.5inch e-Paper HAT (B)</a>).</p>
 <table>
 	<thead>
 			<tr>
@@ -240,28 +249,29 @@
 			</tr>
 			<tr>
 					<td>Refresh time</td>
-					<td>around 15 seconds, full refresh</td>
+					<td>up to 26 seconds, full refresh (<a href="https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_%28B%29_Manual" title="7.5inch e-Paper HAT (B) Manual">Waveshare Wiki, 7.5inch e-Paper HAT (B)</a>)</td>
 			</tr>
 			<tr>
 					<td>Power when idle</td>
-					<td>effectively zero, image held without power</td>
+					<td>almost zero, image held without power (<a href="https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_%28B%29_Manual" title="7.5inch e-Paper HAT (B) Manual">Waveshare Wiki, 7.5inch e-Paper HAT (B)</a>)</td>
 			</tr>
 			<tr>
 					<td>Driver IC</td>
-					<td>UC8179</td>
+					<td>UC8179C</td>
 			</tr>
 	</tbody>
 </table>
 <aside class="callout callout-warning">
   <p class="callout-title"><i class="fa fa-exclamation-triangle"></i>Before you buy a three-colour panel</p>
-  <p>A full refresh takes about 15 seconds and flashes through black, white and red. There is no partial refresh, so every change repaints the whole screen. Fine every two hours, unusable for anything interactive.</p>
-</aside><p>The driver is the <a href="https://github.com/ZinggJM/GxEPD2">GxEPD2</a> Arduino library, specifically the <code>GxEPD2_750c_Z08</code> class. The page buffer size is the interesting parameter:</p>
+  <p>A full refresh takes up to 26 seconds and flashes through black, white and red. There is no partial refresh, so every change repaints the whole screen. Fine every two hours, unusable for anything interactive.</p>
+</aside><p>I started with the <a href="https://github.com/ZinggJM/GxEPD2">GxEPD2</a> Arduino library, specifically the <code>GxEPD2_750c_Z08</code> class. The page buffer size is the interesting parameter:</p>
 <div class="code-block"><div class="code-label">C&#43;&#43;</div>
   <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>GxEPD2_3C<span style="color:#0550ae">&lt;</span>GxEPD2_750c_Z08<span style="color:#1f2328">,</span> GxEPD2_750c_Z08<span style="color:#0550ae">::</span>HEIGHT <span style="color:#0550ae">/</span> <span style="color:#0550ae">8</span><span style="color:#0550ae">&gt;</span> display<span style="color:#1f2328">(</span>
 </span></span><span style="display:flex;"><span>  GxEPD2_750c_Z08<span style="color:#1f2328">(</span>EPD_CS<span style="color:#1f2328">,</span> EPD_DC<span style="color:#1f2328">,</span> EPD_RST<span style="color:#1f2328">,</span> EPD_BUSY<span style="color:#1f2328">));</span></span></span></code></pre></div>
-</div><p><code>HEIGHT / 8</code> keeps one eighth of the frame in RAM at a time and sends it in pages: about 12 KB instead of 96 KB. Both bitmap planes are already held in RAM, and paging costs nothing since the image arrives as a finished byte stream.</p>
+</div><p><code>HEIGHT / 8</code> keeps one eighth of the frame in RAM at a time and sends it in pages (<a href="https://github.com/ZinggJM/GxEPD2" title="ZinggJM/GxEPD2">GxEPD2 on GitHub</a>): about 12 KB instead of 96 KB. Both bitmap planes are already held in RAM, and paging costs nothing since the image arrives as a finished byte stream.</p>
+<p>The sketch can now also talk to the controller directly, without a library. The reason is in <a href="#chasing-a-faded-image">chasing a faded image</a>.</p>
 <h2 id="wiring">Wiring<a class="heading-anchor" href="#wiring" aria-label="Link to this section">#</a></h2>
-<p>A plain ESP32 dev board talking SPI. The Waveshare ESP32 driver board fixes the pinout:</p>
+<p>A plain ESP32 dev board talking SPI. The Waveshare ESP32 driver board fixes the pinout (<a href="https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board" title="E-Paper ESP32 Driver Board">Waveshare Wiki, ESP32 driver board</a>):</p>
 <table>
 	<thead>
 			<tr>
@@ -305,9 +315,11 @@
 <div class="code-block"><div class="code-label">Per-deployment settings</div>
   <div class="highlight" title="Per-deployment settings"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#cf222e">char</span><span style="color:#0550ae">*</span> WIFI_SSID  <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;YOUR_WIFI_SSID&#34;</span><span style="color:#1f2328">;</span>
 </span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#cf222e">char</span><span style="color:#0550ae">*</span> WIFI_PASS  <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;YOUR_WIFI_PASSWORD&#34;</span><span style="color:#1f2328">;</span>
-</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#cf222e">char</span><span style="color:#0550ae">*</span> BITMAP_URL <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;http://YOUR_SERVER_IP:8081/bitmap.bin&#34;</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#cf222e">char</span><span style="color:#0550ae">*</span> BITMAP_URL <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;http://YOUR_SERVER_IP:8081/eink.php&#34;</span><span style="color:#1f2328">;</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#57606a">#define SLEEP_SECONDS    7200    </span><span style="color:#57606a">// 2 hours between refreshes
+</span></span><span style="display:flex;"><span><span style="color:#57606a">#define DEFAULT_SLEEP_SECONDS 7200   </span><span style="color:#57606a">// only when the server gives no answer
+</span></span></span><span style="display:flex;"><span><span style="color:#57606a">#define MIN_SLEEP_SECONDS       30
+</span></span></span><span style="display:flex;"><span><span style="color:#57606a">#define MAX_SLEEP_SECONDS    43200   </span><span style="color:#57606a">// 12 h cap against a bogus header
 </span></span></span><span style="display:flex;"><span><span style="color:#57606a">#define WIFI_TIMEOUT_MS  20000   </span><span style="color:#57606a">// give up on WiFi after 20 s
 </span></span></span><span style="display:flex;"><span><span style="color:#57606a">#define HTTP_TIMEOUT_MS  30000   </span><span style="color:#57606a">// give up on the download after 30 s
 </span></span></span></code></pre></div>
@@ -328,17 +340,17 @@
 </span></span><span style="display:flex;"><span>  → fetches all three sources
 </span></span><span style="display:flex;"><span>  → renders an 800x480 RGB image with Pillow
 </span></span><span style="display:flex;"><span>  → converts it to a 2-plane BWR bitmap
-</span></span><span style="display:flex;"><span>  → writes bitmap.bin (96 000 bytes)
+</span></span><span style="display:flex;"><span>  → writes bitmap.bin (96 000 bytes), only if it changed
 </span></span><span style="display:flex;"><span>         ↓
-</span></span><span style="display:flex;"><span>HTTP server (LAN, :8081)
-</span></span><span style="display:flex;"><span>  → serves bitmap.bin on GET
+</span></span><span style="display:flex;"><span>eink.php  (LAN, :8081)
+</span></span><span style="display:flex;"><span>  → compares the image with the one on the display
+</span></span><span style="display:flex;"><span>  → answers &#34;new image&#34; or &#34;unchanged&#34;, plus how long to sleep
 </span></span><span style="display:flex;"><span>         ↓
-</span></span><span style="display:flex;"><span>ESP32 (wakes from deep sleep every 2 hours)
-</span></span><span style="display:flex;"><span>  → connects to WiFi
-</span></span><span style="display:flex;"><span>  → downloads bitmap.bin (96 KB)
-</span></span><span style="display:flex;"><span>  → renders to e-paper over SPI
-</span></span><span style="display:flex;"><span>  → radio off, panel off
-</span></span><span style="display:flex;"><span>  → back to deep sleep</span></span></code></pre></div>
+</span></span><span style="display:flex;"><span>ESP32 (wakes just after each render, not at night)
+</span></span><span style="display:flex;"><span>  → connects to WiFi and sends the hash of its current image
+</span></span><span style="display:flex;"><span>  → unchanged: back to deep sleep, panel untouched
+</span></span><span style="display:flex;"><span>  → changed: downloads 96 KB, radio off, renders over SPI
+</span></span><span style="display:flex;"><span>  → back to deep sleep for as long as the server said</span></span></code></pre></div>
 </div><aside class="callout callout-tip">
   <p class="callout-title"><i class="fa fa-lightbulb-o"></i>Keep the layout out of the firmware</p>
   <p>The renderer writes a file; the firmware fetches a file. They share only the byte layout, so the whole layout can be redesigned in Python on a laptop without reflashing the ESP32.</p>
@@ -401,7 +413,7 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> bw_data <span style="color:#0550ae">+</span> red_data</span></span></code></pre></div>
 </div><aside class="callout callout-tip">
   <p class="callout-title"><i class="fa fa-lightbulb-o"></i>Tip</p>
-  <p><code>dither=Image.NONE</code> is deliberate. Pillow&rsquo;s default dithering ruins text, and this screen is all text.</p>
+  <p><code>dither=Image.NONE</code> is deliberate. By default Pillow converts to black and white with Floyd-Steinberg dithering (<a href="https://pillow.readthedocs.io/en/stable/reference/Image.html" title="Pillow: Image module">Pillow documentation</a>). That ruins text, and this screen is all text.</p>
 </aside><h2 id="the-renderer">The renderer<a class="heading-anchor" href="#the-renderer" aria-label="Link to this section">#</a></h2>
 <p><code>generate_bitmap.py</code> fetches the three feeds, draws an 800 by 480 Pillow image and converts it:</p>
 <div class="code-block"><div class="code-label">generate_bitmap.py: settings</div>
@@ -474,7 +486,7 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> img</span></span></code></pre></div>
 </div><h2 id="the-calendar-problem">The calendar problem<a class="heading-anchor" href="#the-calendar-problem" aria-label="Link to this section">#</a></h2>
 <p><code>icsproxy.php</code> expands <code>RRULE</code> recurrences (daily, weekly, monthly, yearly, with <code>INTERVAL</code>, <code>COUNT</code>, <code>UNTIL</code>, <code>BYDAY</code> and <code>EXDATE</code>) into concrete dates inside the lookahead window.</p>
-<p>The subtle part is single-instance edits. Moving or deleting one occurrence of a recurring series does not rewrite the master event. Google Calendar emits a second <code>VEVENT</code> with the same <code>UID</code> and a <code>RECURRENCE-ID</code> pointing at the original slot. Ignore those and moved events show at their old time while cancelled ones stay. Three passes fix it:</p>
+<p>The subtle part is single-instance edits. Moving or deleting one occurrence of a recurring series does not rewrite the master event. Google Calendar emits a second <code>VEVENT</code> with the same <code>UID</code> and a <code>RECURRENCE-ID</code> pointing at the original slot (<a href="https://www.rfc-editor.org/rfc/rfc5545#section-3.8.4.4" title="RFC 5545: Internet Calendaring and Scheduling, Recurrence ID">RFC 5545, iCalendar</a>). Ignore those and moved events show at their old time while cancelled ones stay. Three passes fix it:</p>
 <div class="code-block"><div class="code-label">icsproxy.php: overrides</div>
   <div class="highlight" title="icsproxy.php: overrides"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#57606a">// Pass 1: split master events from per-instance overrides (RECURRENCE-ID).
 </span></span></span><span style="display:flex;"><span><span style="color:#953800">$masters</span>   <span style="color:#0550ae">=</span> <span style="color:#1f2328">[];</span>
@@ -510,7 +522,70 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
 </div><p>The renderer knows none of this. It receives a flat, sorted list and draws it.</p>
-<h2 id="power">Power<a class="heading-anchor" href="#power" aria-label="Link to this section">#</a></h2>
+<h2 id="the-server-decides-when-to-wake">The server decides when to wake<a class="heading-anchor" href="#the-server-decides-when-to-wake" aria-label="Link to this section">#</a></h2>
+<p>In the first version the ESP32 slept for a fixed 7,200 seconds. That had two problems. The renderer runs from cron at every even hour, and the display woke whenever it had last been plugged in, so it could show data that was almost two hours old. And it kept refreshing all night for nobody.</p>
+<p>Now the display fetches <code>eink.php</code> instead of the raw file, and every answer carries the length of the next sleep:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Response</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>200</code> + 96,000 bytes</td>
+					<td>New image: draw it and remember its hash</td>
+			</tr>
+			<tr>
+					<td><code>204</code>, no body</td>
+					<td>Unchanged, or woken too early: leave the panel alone</td>
+			</tr>
+			<tr>
+					<td><code>X-Sleep-Seconds</code></td>
+					<td>How long to sleep, on every response</td>
+			</tr>
+			<tr>
+					<td><code>X-Bitmap-Hash</code></td>
+					<td>MD5 of the current image</td>
+			</tr>
+	</tbody>
+</table>
+<p><span class="entry-figure"><img src="/images/posts/eink-wake-schedule.png" alt="Timeline of one day: the renderer runs every two hours all day, the display wakes two minutes later from 06:02 to 22:02 and stays asleep at night" width="1600" height="472" loading="lazy" decoding="async"><span class="entry-caption">One day of the schedule. The renderer runs at every even hour; the display follows two minutes later and skips 23:00 to 06:00.</span></span></p>
+<p>The schedule is a loop that walks forward to the next allowed slot:</p>
+<div class="code-block"><div class="code-label">eink.php: next wake</div>
+  <div class="highlight" title="eink.php: next wake"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#0550ae">SLOT_HOURS</span>      <span style="color:#0550ae">=</span> <span style="color:#0550ae">2</span><span style="color:#1f2328">;</span>    <span style="color:#57606a">// generator cron interval
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#0550ae">WAKE_OFFSET_MIN</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">2</span><span style="color:#1f2328">;</span>    <span style="color:#57606a">// minutes after the generator starts
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#0550ae">QUIET_FROM</span>      <span style="color:#0550ae">=</span> <span style="color:#0550ae">23</span><span style="color:#1f2328">;</span>   <span style="color:#57606a">// no wakes from 23:00 …
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">const</span> <span style="color:#0550ae">QUIET_TO</span>        <span style="color:#0550ae">=</span> <span style="color:#0550ae">6</span><span style="color:#1f2328">;</span>    <span style="color:#57606a">// … until 06:00 (first wake 06:02)
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">function</span> <span style="color:#6639ba">next_slot</span><span style="color:#1f2328">(</span><span style="color:#1f2328">int</span> <span style="color:#953800">$now</span><span style="color:#1f2328">)</span><span style="color:#0550ae">:</span> <span style="color:#1f2328">int</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#953800">$t</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">(</span><span style="color:#cf222e">new</span> <span style="color:#1f2328">DateTimeImmutable</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#39;@&#39;</span> <span style="color:#0550ae">.</span> <span style="color:#953800">$now</span><span style="color:#1f2328">))</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">setTimezone</span><span style="color:#1f2328">(</span><span style="color:#cf222e">new</span> <span style="color:#1f2328">DateTimeZone</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#39;Europe/Budapest&#39;</span><span style="color:#1f2328">));</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#953800">$slot</span> <span style="color:#0550ae">=</span> <span style="color:#953800">$t</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">setTime</span><span style="color:#1f2328">((</span><span style="color:#1f2328">int</span><span style="color:#1f2328">)</span><span style="color:#953800">$t</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">format</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#39;G&#39;</span><span style="color:#1f2328">),</span> <span style="color:#1f2328">WAKE_OFFSET_MIN</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">for</span> <span style="color:#1f2328">(</span><span style="color:#953800">$i</span> <span style="color:#0550ae">=</span> <span style="color:#0550ae">0</span><span style="color:#1f2328">;</span> <span style="color:#953800">$i</span> <span style="color:#0550ae">&lt;</span> <span style="color:#0550ae">48</span><span style="color:#1f2328">;</span> <span style="color:#953800">$i</span><span style="color:#0550ae">++</span><span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#953800">$h</span> <span style="color:#0550ae">=</span> <span style="color:#1f2328">(</span><span style="color:#1f2328">int</span><span style="color:#1f2328">)</span><span style="color:#953800">$slot</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">format</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#39;G&#39;</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#953800">$slot</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">getTimestamp</span><span style="color:#1f2328">()</span> <span style="color:#0550ae">&gt;</span> <span style="color:#953800">$now</span> <span style="color:#0550ae">&amp;&amp;</span> <span style="color:#953800">$h</span> <span style="color:#0550ae">%</span> <span style="color:#1f2328">SLOT_HOURS</span> <span style="color:#0550ae">===</span> <span style="color:#0550ae">0</span> <span style="color:#0550ae">&amp;&amp;</span> <span style="color:#0550ae">!</span><span style="color:#1f2328">in_quiet_hours</span><span style="color:#1f2328">(</span><span style="color:#953800">$h</span><span style="color:#1f2328">))</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#cf222e">return</span> <span style="color:#953800">$slot</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">getTimestamp</span><span style="color:#1f2328">();</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#953800">$slot</span> <span style="color:#0550ae">=</span> <span style="color:#953800">$slot</span><span style="color:#0550ae">-&gt;</span><span style="color:#1f2328">modify</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#39;+1 hour&#39;</span><span style="color:#1f2328">);</span>   <span style="color:#57606a">// local time, so it survives DST changes
+</span></span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span> <span style="color:#953800">$now</span> <span style="color:#0550ae">+</span> <span style="color:#1f2328">SLOT_HOURS</span> <span style="color:#0550ae">*</span> <span style="color:#0550ae">3600</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
+</div><p>The device only clamps the value and falls back to two hours when there is no answer. Changing the schedule, or the quiet hours, is now an edit on the server.</p>
+<aside class="callout callout-tip">
+  <p class="callout-title"><i class="fa fa-lightbulb-o"></i>Allow for an early wake</p>
+  <p>The deep-sleep timer of the ESP32 runs on an internal oscillator that drifts with the temperature (<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/system_time.html" title="ESP-IDF Programming Guide: System Time">Espressif, system time</a>). On my display that adds up to minutes over a night. A display that wakes up to 20 minutes before a slot gets <code>204</code> and &ldquo;sleep until the slot&rdquo;. Without that rule it would draw the old image, then the new one a few minutes later.</p>
+</aside><h3 id="skipping-the-refresh-when-nothing-changed">Skipping the refresh when nothing changed<a class="heading-anchor" href="#skipping-the-refresh-when-nothing-changed" aria-label="Link to this section">#</a></h3>
+<p>The display sends the hash of the image it shows, <code>eink.php?h=&lt;md5&gt;</code>, and gets a <code>204</code> if the server still has the same one. No download, no half minute of flashing. The hash has to survive deep sleep, which wipes normal memory, so it lives in RTC memory, which keeps its power during deep sleep (<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html" title="ESP-IDF Programming Guide: Sleep Modes">Espressif, sleep modes</a>):</p>
+<div class="code-block"><div class="code-label">C&#43;&#43;</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#57606a">// Survives deep sleep, cleared on power-on: the first boot always draws.
+</span></span></span><span style="display:flex;"><span>RTC_DATA_ATTR <span style="color:#cf222e">static</span> <span style="color:#cf222e">char</span> shownHash<span style="color:#1f2328">[</span><span style="color:#0550ae">33</span><span style="color:#1f2328">]</span> <span style="color:#0550ae">=</span> <span style="color:#0a3069">&#34;&#34;</span><span style="color:#1f2328">;</span></span></span></code></pre></div>
+</div><p>The renderer helps by leaving <code>bitmap.bin</code> alone when the new image is identical. When it did change, it writes a temporary file and renames it, so the display can never download a half-written image.</p>
+<aside class="callout callout-warning">
+  <p class="callout-title"><i class="fa fa-exclamation-triangle"></i>Not a 304</p>
+  <p><code>304 Not Modified</code> looks like the right status code, but Apache strips custom headers from 304 responses. The display got its &ldquo;unchanged&rdquo; and no <code>X-Sleep-Seconds</code>. A <code>204</code> keeps the headers.</p>
+</aside><h2 id="power">Power<a class="heading-anchor" href="#power" aria-label="Link to this section">#</a></h2>
 <table>
 	<thead>
 			<tr>
@@ -521,47 +596,52 @@
 	</thead>
 	<tbody>
 			<tr>
-					<td>Deep sleep</td>
-					<td>around 10 to 20 µA</td>
-					<td>the rest of the two hours</td>
+					<td>Deep sleep, bare ESP32 chip</td>
+					<td>around 10 µA (<a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" title="ESP32 Series Datasheet v5.3">Espressif, ESP32 Series Datasheet</a>)</td>
+					<td>the rest of the time</td>
+			</tr>
+			<tr>
+					<td>Deep sleep, whole Waveshare board</td>
+					<td>up to 2 mA (<a href="https://www.waveshare.com/e-paper-esp32-driver-board.htm" title="Universal e-Paper Driver Board with WiFi / Bluetooth SoC ESP32 onboard">Waveshare, ESP32 driver board</a>)</td>
+					<td>the rest of the time</td>
 			</tr>
 			<tr>
 					<td>Awake: WiFi, download, refresh</td>
 					<td>roughly 120 mA</td>
-					<td>25 to 35 seconds</td>
+					<td>about half a minute</td>
 			</tr>
 	</tbody>
 </table>
-<p>At a two-hour interval the chip is awake about half a percent of the time. On USB the draw is irrelevant.</p>
+<p>The first version of this post only had the chip&rsquo;s figure, which is far too optimistic. The driver board stays below 2 mA only when its second DIP switch turns the USB-UART chip off (<a href="https://www.waveshare.com/e-paper-esp32-driver-board.htm" title="Universal e-Paper Driver Board with WiFi / Bluetooth SoC ESP32 onboard">Waveshare, ESP32 driver board</a>, <a href="https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board" title="E-Paper ESP32 Driver Board">Waveshare Wiki, ESP32 driver board</a>). At that level the sleep current dominates, and my estimate for the average is about 2.5 mA. On USB it does not matter. On a battery it decides everything.</p>
+<p>It also rules out the obvious solution. Most power banks switch off when they see almost no current (<a href="https://voltaicsystems.com/always-on/" title="Always On Battery Packs for IoT">Voltaic Systems, Always On batteries</a>), and the &ldquo;low current&rdquo; modes I found run on a timer of two to four hours. What looks best on paper is a protected 21700 lithium cell wired straight to the board&rsquo;s 5V pin, which accepts 3.6 to 5.5 V (<a href="https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board" title="E-Paper ESP32 Driver Board">Waveshare Wiki, ESP32 driver board</a>). By my estimate 5,000 mAh would last about two months. All the options, with wiring and running times, are in <a href="/posts/how-to-power-an-esp32/">how to power an ESP32</a>.</p>
 <p>Deep sleep restarts the chip from <code>setup()</code> on every wake, so the whole program is one linear sequence and <code>loop()</code> is empty:</p>
 <div class="code-block"><div class="code-label">The whole program</div>
   <div class="highlight" title="The whole program"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#cf222e">void</span> <span style="color:#6639ba">setup</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
 </span></span><span style="display:flex;"><span>  Serial<span style="color:#1f2328">.</span>begin<span style="color:#1f2328">(</span><span style="color:#0550ae">115200</span><span style="color:#1f2328">);</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  bwBuf  <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#cf222e">uint8_t</span><span style="color:#1f2328">[</span>PLANE_BYTES<span style="color:#1f2328">];</span>   <span style="color:#57606a">// 48 000 bytes each
-</span></span></span><span style="display:flex;"><span>  redBuf <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#cf222e">uint8_t</span><span style="color:#1f2328">[</span>PLANE_BYTES<span style="color:#1f2328">];</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">!</span>connectWiFi<span style="color:#1f2328">())</span> <span style="color:#1f2328">{</span> goToSleep<span style="color:#1f2328">();</span> <span style="color:#cf222e">return</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  SPI<span style="color:#1f2328">.</span>begin<span style="color:#1f2328">(</span><span style="color:#0550ae">13</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">-</span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">14</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">15</span><span style="color:#1f2328">);</span>           <span style="color:#57606a">// CLK, MISO (unused), MOSI, CS
-</span></span></span><span style="display:flex;"><span>  display<span style="color:#1f2328">.</span>init<span style="color:#1f2328">(</span><span style="color:#0550ae">115200</span><span style="color:#1f2328">,</span> <span style="color:#6639ba">true</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">10</span><span style="color:#1f2328">,</span> <span style="color:#6639ba">false</span><span style="color:#1f2328">);</span>
-</span></span><span style="display:flex;"><span>  display<span style="color:#1f2328">.</span>setRotation<span style="color:#1f2328">(</span><span style="color:#0550ae">0</span><span style="color:#1f2328">);</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">!</span>connectWiFi<span style="color:#1f2328">())</span>   <span style="color:#1f2328">{</span> goToSleep<span style="color:#1f2328">();</span> <span style="color:#cf222e">return</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">}</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span><span style="color:#0550ae">!</span>downloadBitmap<span style="color:#1f2328">()){</span> goToSleep<span style="color:#1f2328">();</span> <span style="color:#cf222e">return</span><span style="color:#1f2328">;</span> <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">char</span> newHash<span style="color:#1f2328">[</span><span style="color:#0550ae">33</span><span style="color:#1f2328">];</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span>fetchBitmap<span style="color:#1f2328">(</span>newHash<span style="color:#1f2328">)</span> <span style="color:#0550ae">!=</span> FETCH_NEW<span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>   <span style="color:#57606a">// unchanged or failed
+</span></span></span><span style="display:flex;"><span>    goToSleep<span style="color:#1f2328">();</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#cf222e">return</span><span style="color:#1f2328">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  WiFi<span style="color:#1f2328">.</span>disconnect<span style="color:#1f2328">(</span><span style="color:#6639ba">true</span><span style="color:#1f2328">);</span>
-</span></span><span style="display:flex;"><span>  WiFi<span style="color:#1f2328">.</span>mode<span style="color:#1f2328">(</span>WIFI_OFF<span style="color:#1f2328">);</span>                 <span style="color:#57606a">// radio off before the slow SPI refresh
+</span></span><span style="display:flex;"><span>  WiFi<span style="color:#1f2328">.</span>mode<span style="color:#1f2328">(</span>WIFI_OFF<span style="color:#1f2328">);</span>                 <span style="color:#57606a">// radio off before the slow refresh
 </span></span></span><span style="display:flex;"><span>  renderBitmap<span style="color:#1f2328">();</span>
-</span></span><span style="display:flex;"><span>  goToSleep<span style="color:#1f2328">();</span>
+</span></span><span style="display:flex;"><span>  strcpy<span style="color:#1f2328">(</span>shownHash<span style="color:#1f2328">,</span> newHash<span style="color:#1f2328">);</span>          <span style="color:#57606a">// only after a complete render
+</span></span></span><span style="display:flex;"><span>  goToSleep<span style="color:#1f2328">();</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#cf222e">void</span> <span style="color:#6639ba">loop</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span> <span style="color:#57606a">/* never reached, deep sleep restarts from setup() */</span> <span style="color:#1f2328">}</span></span></span></code></pre></div>
-</div><p>The radio goes off before the refresh: an idle WiFi connection held through 15 seconds of panel refresh is the biggest waste in the wake cycle.</p>
+</div><p>The radio goes off before the refresh: an idle WiFi connection held through the panel refresh is the biggest waste in the wake cycle.</p>
 <div class="code-block"><div class="code-label">C&#43;&#43;</div>
   <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#cf222e">static</span> <span style="color:#cf222e">void</span> <span style="color:#6639ba">goToSleep</span><span style="color:#1f2328">()</span> <span style="color:#1f2328">{</span>
 </span></span><span style="display:flex;"><span>  WiFi<span style="color:#1f2328">.</span>disconnect<span style="color:#1f2328">(</span><span style="color:#6639ba">true</span><span style="color:#1f2328">);</span>
 </span></span><span style="display:flex;"><span>  WiFi<span style="color:#1f2328">.</span>mode<span style="color:#1f2328">(</span>WIFI_OFF<span style="color:#1f2328">);</span>
-</span></span><span style="display:flex;"><span>  display<span style="color:#1f2328">.</span>powerOff<span style="color:#1f2328">();</span>
-</span></span><span style="display:flex;"><span>  esp_sleep_enable_timer_wakeup<span style="color:#1f2328">((</span><span style="color:#cf222e">uint64_t</span><span style="color:#1f2328">)</span>SLEEP_SECONDS <span style="color:#0550ae">*</span> <span style="color:#0550ae">1000000ULL</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span>displayActive<span style="color:#1f2328">)</span> epdSleep<span style="color:#1f2328">();</span>       <span style="color:#57606a">// panel controller to deep sleep too
+</span></span></span><span style="display:flex;"><span>  esp_sleep_enable_timer_wakeup<span style="color:#1f2328">((</span><span style="color:#cf222e">uint64_t</span><span style="color:#1f2328">)</span>sleepSeconds <span style="color:#0550ae">*</span> <span style="color:#0550ae">1000000ULL</span><span style="color:#1f2328">);</span>
 </span></span><span style="display:flex;"><span>  esp_deep_sleep_start<span style="color:#1f2328">();</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span></span></span></code></pre></div>
 </div><p>Any failure (no WiFi in 20 seconds, a failed or incomplete download) goes straight back to sleep without touching the display, so the previous image stays up. The download streams into the two plane buffers in 512 byte chunks, with a deadline against a stalled connection and a byte count check that rejects a truncated file:</p>
@@ -583,16 +663,74 @@
 </span></span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span>
 </span></span><span style="display:flex;"><span>  pos <span style="color:#0550ae">+=</span> got<span style="color:#1f2328">;</span>
 </span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
-</span></span><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span>pos <span style="color:#0550ae">!=</span> <span style="color:#1f2328">(</span>size_t<span style="color:#1f2328">)</span>BITMAP_BYTES<span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> <span style="color:#6639ba">false</span><span style="color:#1f2328">;</span>   <span style="color:#57606a">// truncated, keep the old image
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">if</span> <span style="color:#1f2328">(</span>pos <span style="color:#0550ae">!=</span> <span style="color:#1f2328">(</span>size_t<span style="color:#1f2328">)</span>BITMAP_BYTES<span style="color:#1f2328">)</span> <span style="color:#cf222e">return</span> FETCH_FAILED<span style="color:#1f2328">;</span>   <span style="color:#57606a">// truncated, keep the old image
 </span></span></span></code></pre></div>
 </div><p>Without the length check, a partial download renders as part of the old screen above a band of noise.</p>
-
+<h2 id="chasing-a-faded-image">Chasing a faded image<a class="heading-anchor" href="#chasing-a-faded-image" aria-label="Link to this section">#</a></h2>
+<p>At some point the image started to look pale. During the refresh it was strong, then the last pass washed out the top and bottom edges. These are the things I tried, in order:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Attempt</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>The board&rsquo;s A/B display switch</td>
+					<td>Moves the problem around, does not remove it</td>
+			</tr>
+			<tr>
+					<td>USB instead of battery, warm room</td>
+					<td>No difference</td>
+			</tr>
+			<tr>
+					<td>Waveshare&rsquo;s &ldquo;enhanced drive&rdquo; booster values, which GxEPD2 never sends</td>
+					<td>Bottom better, top still faded</td>
+			</tr>
+			<tr>
+					<td>Longer busy timeout</td>
+					<td>Fixed a real bug, top still faded</td>
+			</tr>
+			<tr>
+					<td>No library: Waveshare&rsquo;s own command sequence</td>
+					<td>Top fade gone with the switch on B, a slight even fade remains</td>
+			</tr>
+	</tbody>
+</table>
+<p>The timeout was the most useful find. GxEPD2 stops waiting for this panel after 20 seconds, while Waveshare gives 26 seconds for a full refresh (<a href="https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_%28B%29_Manual" title="7.5inch e-Paper HAT (B) Manual">Waveshare Wiki, 7.5inch e-Paper HAT (B)</a>). So the sketch could cut the power while the panel was still in its last pass. If you use GxEPD2 with this panel, a small subclass fixes that:</p>
+<div class="code-block"><div class="code-label">C&#43;&#43;</div>
+  <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#cf222e">class</span> <span style="color:#1f2328">EPD750c_Z08_Patient</span> <span style="color:#0550ae">:</span> <span style="color:#cf222e">public</span> GxEPD2_750c_Z08 <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span> <span style="color:#cf222e">public</span><span style="color:#0550ae">:</span>
+</span></span><span style="display:flex;"><span>  EPD750c_Z08_Patient<span style="color:#1f2328">(</span><span style="color:#cf222e">int16_t</span> cs<span style="color:#1f2328">,</span> <span style="color:#cf222e">int16_t</span> dc<span style="color:#1f2328">,</span> <span style="color:#cf222e">int16_t</span> rst<span style="color:#1f2328">,</span> <span style="color:#cf222e">int16_t</span> busy<span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#0550ae">:</span> GxEPD2_750c_Z08<span style="color:#1f2328">(</span>cs<span style="color:#1f2328">,</span> dc<span style="color:#1f2328">,</span> rst<span style="color:#1f2328">,</span> busy<span style="color:#1f2328">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    _busy_timeout <span style="color:#0550ae">=</span> <span style="color:#0550ae">45000000UL</span><span style="color:#1f2328">;</span>   <span style="color:#57606a">// 45 s, in microseconds
+</span></span></span><span style="display:flex;"><span>  <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">};</span></span></span></code></pre></div>
+</div><p>The raw driver was a test: is it the library or the panel? It is not darker than GxEPD2, so the slight fade that is left comes from the refresh waveform stored in the panel itself. I kept the raw version, because it is under 100 lines, has no dependencies, and does exactly what the vendor does:</p>
+<div class="code-block"><div class="code-label">Raw UC8179C driver: the part GxEPD2 leaves out</div>
+  <div class="highlight" title="Raw UC8179C driver: the part GxEPD2 leaves out"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>epdCmd<span style="color:#1f2328">(</span><span style="color:#0550ae">0x06</span><span style="color:#1f2328">);</span>                          <span style="color:#57606a">// booster soft start, &#34;enhanced display drive&#34;
+</span></span></span><span style="display:flex;"><span>epdData<span style="color:#1f2328">(</span><span style="color:#0550ae">0x17</span><span style="color:#1f2328">);</span> epdData<span style="color:#1f2328">(</span><span style="color:#0550ae">0x17</span><span style="color:#1f2328">);</span> epdData<span style="color:#1f2328">(</span><span style="color:#0550ae">0x28</span><span style="color:#1f2328">);</span> epdData<span style="color:#1f2328">(</span><span style="color:#0550ae">0x17</span><span style="color:#1f2328">);</span>
+</span></span><span style="display:flex;"><span>epdCmd<span style="color:#1f2328">(</span><span style="color:#0550ae">0x04</span><span style="color:#1f2328">);</span>                          <span style="color:#57606a">// power on
+</span></span></span><span style="display:flex;"><span>epdWaitIdle<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;power on&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">5000</span><span style="color:#1f2328">);</span></span></span></code></pre></div>
+</div><aside class="callout callout-tip">
+  <p class="callout-title"><i class="fa fa-lightbulb-o"></i>An Arduino IDE trap</p>
+  <p>The IDE generates function prototypes and inserts them above the first function of the sketch. A function that returns your own <code>enum</code> then fails to compile, because the prototype comes before the type. Put the <code>enum</code> right after the includes.</p>
+</aside>
     </article>
 
     
     <aside class="post-related">
       <p class="post-related-title">Related reading</p>
       <div class="post-related-grid">
+      
+        <a class="post-related-card" href="/posts/how-to-power-an-esp32/">
+          <img src="/images/posts/how-to-power-an-esp32-card.png" alt="" loading="lazy">
+          <span class="post-related-text">
+            <strong>How to Power an ESP32: Power Bank, Keep-Alive Module or a 3.7 V Cell</strong>
+            <span>Four ways to run a sleeping ESP32 without a wall socket, what each one costs in battery life, and …</span>
+          </span>
+        </a>
       
         <a class="post-related-card" href="/posts/personal-dashboard-glance/">
           <img src="/images/posts/personal-dashboard-glance-card.png" alt="" loading="lazy">

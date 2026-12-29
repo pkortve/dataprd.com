@@ -10,9 +10,121 @@
 		
 		
 		
-			<lastBuildDate>Fri, 04 Dec 2026 19:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 18:30:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://dataprd.com/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Business Ideas</title>
+				<link>https://dataprd.com/tags/business-ideas/</link>
+				<pubDate>Tue, 29 Dec 2026 18:30:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/business-ideas/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Data Quality</title>
+				<link>https://dataprd.com/tags/data-quality/</link>
+				<pubDate>Tue, 29 Dec 2026 18:30:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/data-quality/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Google Trends</title>
+				<link>https://dataprd.com/tags/google-trends/</link>
+				<pubDate>Tue, 29 Dec 2026 18:30:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/google-trends/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Market Research</title>
+				<link>https://dataprd.com/tags/market-research/</link>
+				<pubDate>Tue, 29 Dec 2026 18:30:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/market-research/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cloudflare</title>
+				<link>https://dataprd.com/tags/cloudflare/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/cloudflare/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cookie Banner</title>
+				<link>https://dataprd.com/tags/cookie-banner/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/cookie-banner/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Gdpr</title>
+				<link>https://dataprd.com/tags/gdpr/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/gdpr/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Google Analytics</title>
+				<link>https://dataprd.com/tags/google-analytics/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/google-analytics/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Umami</title>
+				<link>https://dataprd.com/tags/umami/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/umami/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Web Analytics</title>
+				<link>https://dataprd.com/tags/web-analytics/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/web-analytics/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>18650</title>
+				<link>https://dataprd.com/tags/18650/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/18650/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Batteries</title>
+				<link>https://dataprd.com/tags/batteries/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/batteries/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Deep Sleep</title>
+				<link>https://dataprd.com/tags/deep-sleep/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/deep-sleep/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Esp32</title>
+				<link>https://dataprd.com/tags/esp32/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/esp32/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Iot</title>
+				<link>https://dataprd.com/tags/iot/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/iot/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Power Bank</title>
+				<link>https://dataprd.com/tags/power-bank/</link>
+				<pubDate>Tue, 29 Dec 2026 16:00:00 +0000</pubDate>
+				<guid>https://dataprd.com/tags/power-bank/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Automation</title>
 				<link>https://dataprd.com/tags/automation/</link>
@@ -172,20 +284,6 @@
 				<link>https://dataprd.com/tags/e-ink/</link>
 				<pubDate>Wed, 03 Jun 2026 12:00:00 +0000</pubDate>
 				<guid>https://dataprd.com/tags/e-ink/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Esp32</title>
-				<link>https://dataprd.com/tags/esp32/</link>
-				<pubDate>Wed, 03 Jun 2026 12:00:00 +0000</pubDate>
-				<guid>https://dataprd.com/tags/esp32/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Iot</title>
-				<link>https://dataprd.com/tags/iot/</link>
-				<pubDate>Wed, 03 Jun 2026 12:00:00 +0000</pubDate>
-				<guid>https://dataprd.com/tags/iot/</guid>
 				<description></description>
 			</item>
 			<item>
